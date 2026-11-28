@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-11-28T22:37:53+00:00"
+    "CreationDate": "2026-11-28T23:00:18+00:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "adeptbt",
       "GUID": "61646570-7462-4742-9e6b-696361645f70",
-      "Revision": "3.81"
+      "Revision": "3.83"
     },
     "Size": {
       "X": 85.75,
@@ -43,57 +43,57 @@
   ],
   "FilesAttributes": [
     {
-      "Path": "adeptbt-F_Cu.gtl",
+      "Path": "adeptbt-F_Cu.gbr",
       "FileFunction": "Copper,L1,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "adeptbt-In1_Cu.g1",
+      "Path": "adeptbt-In1_Cu.gbr",
       "FileFunction": "Copper,L2,Inr",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "adeptbt-In2_Cu.g2",
+      "Path": "adeptbt-In2_Cu.gbr",
       "FileFunction": "Copper,L3,Inr",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "adeptbt-B_Cu.gbl",
+      "Path": "adeptbt-B_Cu.gbr",
       "FileFunction": "Copper,L4,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "adeptbt-F_Paste.gtp",
+      "Path": "adeptbt-F_Paste.gbr",
       "FileFunction": "SolderPaste,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "adeptbt-B_Paste.gbp",
+      "Path": "adeptbt-B_Paste.gbr",
       "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "adeptbt-F_Silkscreen.gto",
+      "Path": "adeptbt-F_Silkscreen.gbr",
       "FileFunction": "Legend,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "adeptbt-B_Silkscreen.gbo",
+      "Path": "adeptbt-B_Silkscreen.gbr",
       "FileFunction": "Legend,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "adeptbt-F_Mask.gts",
+      "Path": "adeptbt-F_Mask.gbr",
       "FileFunction": "SolderMask,Top",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "adeptbt-B_Mask.gbs",
+      "Path": "adeptbt-B_Mask.gbr",
       "FileFunction": "SolderMask,Bot",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "adeptbt-Edge_Cuts.gm1",
+      "Path": "adeptbt-Edge_Cuts.gbr",
       "FileFunction": "Profile",
       "FilePolarity": "Positive"
     }

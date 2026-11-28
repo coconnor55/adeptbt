@@ -28,4 +28,6 @@ Footprint file `TE_2383945-6_…` is **geometry only** (same 3.81 mm pitch); sil
 
 2026-11-25. Barrel locked **C84007** (DC-005C-20A). Footprint `AdeptBT:BarrelJack_HRO_DC-005C-20A_Horizontal` on `J_DC1` (PCB **3.62**); tip=`VIN_RAW`, sleeve+switch=`GND`.
 
-2026-11-25. Jumper shunts ×3: BOOMELE capped **C100114** (JP_V+ + JP_VM1 + JP_VM2). Only three jumper sites on the board; accessory (not CPL).
+2026-11-25. Jumper shunts ×3: BOOMELE capped **C100114**. Only three jumper sites on the board; accessory (not CPL).
+
+2026-11-28. Shunt BOM refs **SHUNT1–3** (not `JP_V+1`/`JP_VM*`) — JLCPCB rejects repeated designators.

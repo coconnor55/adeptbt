@@ -101,7 +101,7 @@ Passing both `-de` and `-do` enables batch autorouter (`autorouter.enabled` impl
 
 ## 2026-11-24 — JLCPCB CPL is not KiCad pos CSV
 
-JLCPCB rejects KiCad `Ref,PosX,PosY,Rot,Side`. Convert to `Designator,Mid X,Mid Y,Layer,Rotation` with `Top`/`Bottom`, positive mm (negate KiCad’s negative Y). Owner: `docs/JLCPCB_CPL.csv`.
+JLCPCB rejects KiCad `Ref,PosX,PosY,Rot,Side`. Rename to `Designator,Mid X,Mid Y,Layer,Rotation` with `Top`/`Bottom`. Keep KiCad’s PosX/PosY (including negative Y) when Gerbers use the same origin. Owner: `docs/JLCPCB_CPL.csv`.
 
 ## 2026-11-24 — JLCPCB BOM designators must match CPL exactly
 
@@ -207,3 +207,18 @@ TMC2209 current needs a real VREF (divider from `5VOUT`, or a trimpot) even when
 
 **Trigger:** SMD→THT screw swap on a poured board creates zone clearance hits; temptation to refill/patch pours.
 **Action:** Restore the pre-pour board, swap footprints (keep pad nets), leave pours empty until the user reviews nets. Do not call zone fill to “fix” the new holes.
+
+## 2026-11-28 — Loose shunts need unique BOM designators
+
+**Trigger:** JLCPCB “Repeated designator” on `JP_V+1` / `JP_VM*` when the shunt accessory line reuses header refs.
+**Action:** Give loose parts their own refs (`SHUNT1`–`SHUNT3`). Never put board header designators on an accessory BOM line.
+
+## 2026-11-28 — CPL Mid X/Y must match Gerber origin
+
+**Trigger:** JLCPCB “component may be offset” / auto-align after a board-local CPL (`px−BOARD_OX`, `py−BOARD_OY`) while Gerbers were plotted from the sheet origin (Edge.Cuts at X105.7,Y−78).
+**Action:** Export pos and Gerbers from the same origin. For this board’s sheet-origin Gerbers, CPL Mid X/Y = KiCad PosX/PosY (negative Y kept). Do not rewrite to board-local positive coordinates.
+
+## 2026-11-28 — JLCPCB BOM/CPL filenames carry the same rev as the Gerber ZIP
+
+**Trigger:** Shipping or uploading PCBA files where `adeptbt-NNN-JLCPCB.zip` could be paired with an older unversioned BOM/CPL.
+**Action:** Copy BOM/CPL to `adeptbt-NNN-JLCPCB_ASSEMBLY_BOM.csv` and `adeptbt-NNN-JLCPCB_CPL.csv` (and `adeptbt-NNN-BOM.zip`) with the same `NNN` as the Gerber ZIP. Keep unversioned `docs/JLCPCB_*.csv` as the working owners.

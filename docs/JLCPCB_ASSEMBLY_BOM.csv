@@ -34,4 +34,4 @@ PinHeader 1x07,J_AN1,PinHeader_1x07_P2.54mm_Vertical,C6332200,1,ANALOG,HB-PH3-25
 Barrel DC-005C THT,J_DC1,BarrelJack_HRO_DC-005C-20A_Horizontal,C84007,1,DC-005C-20A,DC-005C-20A,THT,Extended wave; HRO 3A 5.5x2.0 mate
 PinHeader 1x06,J_DG1,PinHeader_1x06_P2.54mm_Vertical,C37208,1,DIGITAL,2.54-1x6P,THT,Extended wave; BOOMELE 1x6 male — NOT an isolator
 PinHeader 1x05,J_SWD1,PinHeader_1x05_P2.54mm_Vertical,C6332198,1,SWD,HB-PH3-25415PB2GOP,THT,Extended wave; Hanbo 1x5 male
-Jumper shunt 2.54 1x2,"JP_V+1,JP_VM1,JP_VM2",,C100114,3,SHUNT,2.54 capped,Accessory,Loose 2-pin shunts x3 (V+ select + VM1 + VM2); not in CPL; hand-fit after headers
+Jumper shunt 2.54 1x2,"SHUNT1,SHUNT2,SHUNT3",,C100114,3,SHUNT,2.54 capped,Accessory,Loose 2-pin shunts ×3 for JP_V+1 / JP_VM1 / JP_VM2; not in CPL; hand-fit after headers

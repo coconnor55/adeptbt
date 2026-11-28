@@ -1,10 +1,10 @@
 # AdeptBT — JLCPCB assembly BOM
 
-Owner for PCBA quotes. Generated from schematic `hardware/adeptbt.kicad_sch` / PCB **3.81** (poured after WJ124 / LA-T / sense locks).
+Owner for PCBA quotes. Generated from schematic `hardware/adeptbt.kicad_sch` / PCB **3.83**.
 
-**Upload file:** [`JLCPCB_ASSEMBLY_BOM.csv`](JLCPCB_ASSEMBLY_BOM.csv)  
+**Upload file:** [`JLCPCB_ASSEMBLY_BOM.csv`](JLCPCB_ASSEMBLY_BOM.csv) (working owner)  
 **CPL (positions):** [`JLCPCB_CPL.csv`](JLCPCB_CPL.csv) (same as `hardware/exports/adeptbt_cpl.csv`)  
-**Gerbers:** `hardware/gerbers/` (ZIP for PCB + paste)
+**Versioned upload set (must match Gerber ZIP digits):** `adeptbt-383-JLCPCB.zip` + [`adeptbt-383-JLCPCB_ASSEMBLY_BOM.csv`](adeptbt-383-JLCPCB_ASSEMBLY_BOM.csv) + [`adeptbt-383-JLCPCB_CPL.csv`](adeptbt-383-JLCPCB_CPL.csv) (also in [`adeptbt-383-BOM.zip`](adeptbt-383-BOM.zip))
 
 ### CPL format (JLCPCB)
 
@@ -12,16 +12,15 @@ KiCad’s raw pos CSV (`Ref,PosX,PosY,Rot,Side`) is **rejected**. Use columns:
 
 `Designator,Mid X,Mid Y,Layer,Rotation`
 
-with `Top`/`Bottom`, millimetres (optional `mm` suffix), positive coordinates.
+with `Top`/`Bottom`, millimetres (optional `mm` suffix). Mid X/Y must use the **same origin as the Gerbers** (this package: sheet origin — keep KiCad’s negated Y; do not subtract `BOARD_OX`/`BOARD_OY`).
 
 Prefer LCSC / JLCPCB assembly. **Verify live stock and LCSC codes before order.** Blank `LCSC Part #` means THT hand-solder or not locked.
 
 ## Quote package
 
-1. Gerber ZIP (4-layer) from `hardware/gerbers/`.
-2. `docs/JLCPCB_ASSEMBLY_BOM.csv`.
-3. `docs/JLCPCB_CPL.csv` (or `hardware/exports/adeptbt_cpl.csv`).
-4. Order: **Standard PCBA** + **X-ray** (Raytac + TMC2209 QFN).
+1. `hardware/gerbers/adeptbt-383-JLCPCB.zip` (Gerbers + drill + versioned BOM/CPL).
+2. If JLCPCB asks for BOM/CPL separately: `adeptbt-383-JLCPCB_ASSEMBLY_BOM.csv` and `adeptbt-383-JLCPCB_CPL.csv` (same `383` as the Gerber ZIP). Do not mix with an older rev.
+3. Order: **Standard PCBA** + **X-ray** (Raytac + TMC2209 QFN).
 
 ## Locked LCSC (do not substitute without a decision)
 
@@ -46,7 +45,7 @@ Prefer LCSC / JLCPCB assembly. **Verify live stock and LCSC codes before order.*
 | J_SWD1 | Hanbo HB-PH3-25415PB2GOP | **C6332198** | Extended wave; 1×5 male |
 | J_DG1 | BOOMELE 2.54-1x6P | **C37208** | Extended wave; 1×6 male — not an isolator |
 | J_AN1 | Hanbo HB-PH3-25417PB2GOP | **C6332200** | Extended wave; 1×7 male |
-| JP_V+1, JP_VM1, JP_VM2 (shunts) | BOOMELE 2.54 capped | **C100114** ×3 | Loose 2-pin jumpers; not in CPL; hand-fit |
+| SHUNT1–3 (for JP_V+1 / JP_VM1 / JP_VM2) | BOOMELE 2.54 capped | **C100114** ×3 | Loose 2-pin jumpers; unique BOM refs — do not reuse header designators; not in CPL |
 | C1… (100n 0402) | CL05B104KO5NNNC | **C1525** | Basic — not 01005 |
 | C2 | CL10A105KB8NNNC | **C15849** | Basic |
 | C10, C20 | CL10B223KB8NNNC | **C21122** | Basic |
