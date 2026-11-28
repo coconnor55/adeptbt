@@ -1,6 +1,6 @@
 # AdeptBT — JLCPCB assembly BOM
 
-Owner for PCBA quotes. Generated from schematic `hardware/adeptbt.kicad_sch` (rev on board **3.10**).
+Owner for PCBA quotes. Generated from schematic `hardware/adeptbt.kicad_sch` / PCB **3.76**.
 
 **Upload file:** [`JLCPCB_ASSEMBLY_BOM.csv`](JLCPCB_ASSEMBLY_BOM.csv)  
 **CPL (positions):** [`JLCPCB_CPL.csv`](JLCPCB_CPL.csv) (same as `hardware/exports/adeptbt_cpl.csv`)  

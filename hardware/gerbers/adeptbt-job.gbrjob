@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-11-24T17:03:06+00:00"
+    "CreationDate": "2026-11-28T21:45:50+00:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "adeptbt",
       "GUID": "61646570-7462-4742-9e6b-696361645f70",
-      "Revision": "3.10"
+      "Revision": "3.76"
     },
     "Size": {
       "X": 85.75,
@@ -36,7 +36,7 @@
       "PadToPad": 0.0,
       "PadToTrack": 0.0,
       "TrackToTrack": 0.2,
-      "MinLineWidth": 0.2,
+      "MinLineWidth": 0.25,
       "TrackToRegion": 0.2,
       "RegionToRegion": 0.2
     }
