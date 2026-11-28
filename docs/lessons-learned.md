@@ -192,3 +192,8 @@ TMC2209 current needs a real VREF (divider from `5VOUT`, or a trimpot) even when
 
 **Trigger:** After `pour_gnd`, DRC reports `hole_to_hole` with actual 0.0 mm between two GND vias.
 **Action:** `stitch_blocked` must reject candidates within drill radii + 0.25 mm of *any* existing via, including same-net GND. Skipping all GND copper lets stitch points land on prior stitches.
+
+## 2026-11-28 — ant_keepout: ZoneFills API; ban GND pour only
+
+**Trigger:** Antenna keepout still filled with GND after `pour_gnd`; file showed `copperpour allowed`.
+**Action:** KiCad 10 uses `SetDoNotAllowZoneFills` (not `SetDoNotAllowCopperPour`). Ban zone fills only — STACKUP is **no GND** in the keepout, not a total copper ban. Do not ban tracks/vias or you break nRESET/D1 and invent shorts when rerouting.

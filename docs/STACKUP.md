@@ -12,7 +12,7 @@ Board: 85.6 × 53.98 mm, 1.6 mm thick (JLCPCB 4-layer default OK).
 ## Rules
 
 - Prefer short vias from decoupling GND pads into the inner GND planes.
-- No copper in the U1 antenna keepout (south of module, toward the bottom edge).
+- No GND in the U1 antenna keepout (south of module, toward the bottom edge). Signal tracks may skim; ban zone fills via `SetDoNotAllowZoneFills`.
 - Fill zones after placement changes: `python3 tools/pour_gnd.py` (uses KiCad’s Python / `pcbnew`).
 - Full signal routing is separate; this step is planes + stitch vias only.
 

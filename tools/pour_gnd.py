@@ -161,13 +161,12 @@ def add_ant_keepout(board):
     z = pcbnew.ZONE(board)
     z.SetIsRuleArea(True)
     z.SetZoneName("ant_keepout")
-    # Ban pour only — existing signal routes near the tip may skim this box.
-    if hasattr(z, "SetDoNotAllowCopperPour"):
-        z.SetDoNotAllowCopperPour(True)
-    if hasattr(z, "SetDoNotAllowTracks"):
-        z.SetDoNotAllowTracks(False)
-    if hasattr(z, "SetDoNotAllowVias"):
-        z.SetDoNotAllowVias(False)
+    # STACKUP: no GND in antenna keepout. KiCad 10 API is ZoneFills (not CopperPour).
+    # Ban pour only — signal tracks may skim the tip; do not ban tracks/vias.
+    z.SetDoNotAllowZoneFills(True)
+    z.SetDoNotAllowTracks(False)
+    z.SetDoNotAllowVias(False)
+    z.SetDoNotAllowPads(False)
     # all copper layers
     ls = z.GetLayerSet()
     for layer in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
