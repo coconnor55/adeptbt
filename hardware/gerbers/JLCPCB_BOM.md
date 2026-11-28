@@ -1,6 +1,6 @@
 # AdeptBT — JLCPCB assembly BOM
 
-Owner for PCBA quotes. Generated from schematic `hardware/adeptbt.kicad_sch` / PCB **3.80** (pre-pour + part locks; no GND pour yet).
+Owner for PCBA quotes. Generated from schematic `hardware/adeptbt.kicad_sch` / PCB **3.81** (poured after WJ124 / LA-T / sense locks).
 
 **Upload file:** [`JLCPCB_ASSEMBLY_BOM.csv`](JLCPCB_ASSEMBLY_BOM.csv)  
 **CPL (positions):** [`JLCPCB_CPL.csv`](JLCPCB_CPL.csv) (same as `hardware/exports/adeptbt_cpl.csv`)  

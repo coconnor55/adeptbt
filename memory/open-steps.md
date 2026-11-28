@@ -1,10 +1,10 @@
 # Open steps
-- **JLCPCB PCBA / board (2026-11-28):** Restored **pre-pour 3.73** → PCB **3.80** with part updates only (no GND pour). **U1** stays on PCBA (ordered ×2). ~~Screws → C69810 WJ124 THT~~ Done (holes in; pad nets kept). ~~U2/U3 → C2150710~~ Done. ~~RSA/RSB → C50314668~~ Done (BOM). **Next:** user reviews nets, then new pour. Owner: `docs/JLCPCB_BOM.md` / `memory/part-locks.md`.
+- **JLCPCB PCBA / board (2026-11-28):** Restored **pre-pour 3.73** → **3.80** part locks → **3.81** poured. **U1** stays on PCBA (ordered ×2). ~~Screws → C69810 WJ124 THT~~ Done (holes in; pad nets kept). ~~U2/U3 → C2150710~~ Done. ~~RSA/RSB → C50314668~~ Done (BOM). **Next:** user reviews nets, then new pour. Owner: `docs/JLCPCB_BOM.md` / `memory/part-locks.md`.
 
 - ~~Finish Freerouting leftovers (VM/CHG_STAT/D2/D3/SWD, track_width, ant keepout).~~ Done PCB **3.5**: leftover Freerouting pass + widen 0.2 mm + ant_keepout y≥50.5 + GND_F FULL; DRC unconnected **4** (GND_F pour islands only — no open pad nets); shorts/track_width/items_not_allowed **0**. Snapshot: `hardware/snapshots/freeroute-leftover-3.5.kicad_pcb`. Optional: stitch remaining F.Cu GND islands in pcbnew without crossing +5V.
 - Routing (path B): net classes PowerHV/PowerLV/Signal in `adeptbt.kicad_pro`. Stub auto-router `tools/route_priority.py` leaves clearance/shorts on this density — do **not** treat a full auto pass as fab-ready. Prefer Freerouting for leftovers. Snapshot: `hardware/snapshots/pre-route-2026-11-24.kicad_pcb`.
 - Sch **0.14** / PCB **3.35**. Annotate: **Keep existing**. Reload from disk after SES import.
-- **Routing (active):** PCB **3.80** = pre-pour **3.73** + C2150710 + WJ124 holes; **no pour**. Snap: `pre-pour-3.73.kicad_pcb`. Do not refill zones until user says.
+- **Routing (active):** PCB **3.81** poured after **3.80** part locks. Pre-pour snaps: `pre-pour-3.80.kicad_pcb` / `pre-pour-3.73.kicad_pcb`.
 - **Standing:** “End of script” for the vias path = `gnd_pad_vias --wipe` **and** Specctra DSN export + class rewrite — stop before launching Freerouting unless asked.
 - ~~Confirm TE 2383941-6 pad geometry~~ Dropped — screws are WJ124 THT now.
 - ~~Fill blank LCSC rows in assembly BOM.~~ Done for SMT + male headers (wave).
