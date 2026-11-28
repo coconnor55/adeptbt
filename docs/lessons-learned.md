@@ -197,3 +197,13 @@ TMC2209 current needs a real VREF (divider from `5VOUT`, or a trimpot) even when
 
 **Trigger:** Antenna keepout still filled with GND after `pour_gnd`; file showed `copperpour allowed`.
 **Action:** KiCad 10 uses `SetDoNotAllowZoneFills` (not `SetDoNotAllowCopperPour`). Ban zone fills only — STACKUP is **no GND** in the keepout, not a total copper ban. Do not ban tracks/vias or you break nRESET/D1 and invent shorts when rerouting.
+
+## 2026-11-28 — U1 Raytac is not omit / hand-fit
+
+**Trigger:** Shortfall on `C5118826` suggests customer-supplied omit.
+**Action:** Do not omit U1 from PCBA. User cannot place the module. Keep it on the assembly BOM; wait Parts Manager / stock.
+
+## 2026-11-28 — THT screw swap: restore pre-pour; do not refill
+
+**Trigger:** SMD→THT screw swap on a poured board creates zone clearance hits; temptation to refill/patch pours.
+**Action:** Restore the pre-pour board, swap footprints (keep pad nets), leave pours empty until the user reviews nets. Do not call zone fill to “fix” the new holes.

@@ -6,9 +6,9 @@ Canonical SKU table: `docs/JLCPCB_BOM.md`. This note is **why**, not a second BO
 
 | Decision | Choice | Why / rejected |
 | --- | --- | --- |
-| MCU | Raytac MDBT50Q-1MV2 C5118826 | Keep; forces Standard + X-ray — no good drop-in |
-| Drivers | TMC2209-LA C465949 ×2 | Keep; **LA-T C2150710** OK at JLC (same QFN; tape/reel only) |
-| Screws ×3 | TE **2383941-6** C3816695 (7 A) | Phoenix MKDS THT costly for PCBA; **12 A 2383945-6 rejected** — 7 A enough |
+| MCU | Raytac MDBT50Q-1MV2 C5118826 | **Must be JLCPCB-placed** — do not omit / do not hand-fit (no rework gear). User ordered ×2 (2026-11-28). No JLC drop-in; keep LCSC / Parts Manager stock for PCBA |
+| Drivers | **TMC2209-LA-T C2150710** | Locked 2026-11-28. Same QFN as LA `C465949`; LA shortfalls; LA-T ~23k stock |
+| Screws ×3 | **C69810** WJ124-3.81-06P THT | Locked 2026-11-28 on pre-pour PCB **3.80**. Pad centers match old TE SMD; no pour yet. Old TE C3816695 rejected for stock |
 | Charger | **MCP73871** C5121473 | Locked. TP4056 is cheaper/Basic but needs extra protect; MCP73871 is Extended with better power-path |
 | Buck | AP63205WU-7 C2071056 | Vin to 32 V covers 12–18 V |
 | LDO | AMS1117-3.3 C6186 | Basic |
@@ -19,6 +19,8 @@ Canonical SKU table: `docs/JLCPCB_BOM.md`. This note is **why**, not a second BO
 2026-11-24. Locked passives/connectors from JLC quote after rejecting bad auto-matches (01005 for C1…, THT for RSA, ADUM for J_DG1). Full table: `docs/JLCPCB_BOM.md`. LEDs provisional **C2286** red.
 
 2026-11-25. Sense locked **0.10 Ω** 1206 **C346768** (CSR1206FKR100, ±1%, 0.5 W). Replaces **C858775** 0.12 Ω. ~1.92 A RMS at VREF=2.5 V; ~0.4 W at 2 A RMS (0.5 W part — usable, not generous; prefer 1 W 1206 when stocked).
+
+2026-11-28. Sense → **C50314668** (LRAN12CJTR100, 0.10 Ω ±5% 1 W 1206, ~4.2k stock). Same footprint/value; looser tol, higher power. Replaces **C346768** (shortfall).
 
 Footprint file `TE_2383945-6_…` is **geometry only** (same 3.81 mm pitch); silkscreen/value is **2383941-6**.
 

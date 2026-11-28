@@ -27,6 +27,6 @@ KiCad 10 project — JLCPCB-first. Schematic: `tools/gen_adeptbt_sch.py` if need
 
 ## JLCPCB (rev 0.4)
 
-- Raytac **C5118826** + TMC **C465949** → Standard + X-ray
+- Raytac **C5118826** + TMC **C2150710** → Standard + X-ray
 - Screws **C3816695** (7 A); charger **MCP73871** **C5121473**; TVS **SMBJ24A** (VIN≤18 V)
 - Next: wire power discretes, sense Rs, GND pour, DRC, Gerbers

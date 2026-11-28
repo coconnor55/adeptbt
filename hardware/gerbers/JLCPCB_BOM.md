@@ -1,6 +1,6 @@
 # AdeptBT — JLCPCB assembly BOM
 
-Owner for PCBA quotes. Generated from schematic `hardware/adeptbt.kicad_sch` / PCB **3.76**.
+Owner for PCBA quotes. Generated from schematic `hardware/adeptbt.kicad_sch` / PCB **3.80** (pre-pour + part locks; no GND pour yet).
 
 **Upload file:** [`JLCPCB_ASSEMBLY_BOM.csv`](JLCPCB_ASSEMBLY_BOM.csv)  
 **CPL (positions):** [`JLCPCB_CPL.csv`](JLCPCB_CPL.csv) (same as `hardware/exports/adeptbt_cpl.csv`)  
@@ -28,7 +28,7 @@ Prefer LCSC / JLCPCB assembly. **Verify live stock and LCSC codes before order.*
 | Designator | MPN | LCSC | Notes |
 |------------|-----|------|-------|
 | U1 | MDBT50Q-1MV2 | **C5118826** | Extended; Standard + X-ray; watch shortfall |
-| U2, U3 | TMC2209-LA | **C465949** | Extended; X-ray; watch shortfall |
+| U2, U3 | TMC2209-LA-T | **C2150710** | Extended; X-ray; same QFN as LA C465949 |
 | U4 | AP63205WU-7 | **C2071056** | Extended |
 | U5 | MCP73871 | **C5121473** | Extended |
 | U6 | AMS1117-3.3 | **C6186** | Basic |
@@ -40,7 +40,7 @@ Prefer LCSC / JLCPCB assembly. **Verify live stock and LCSC codes before order.*
 | F1 | SMD1812-200C-30V | **C2760293** | Extended 2 A hold |
 | J_USB1 | USB4105-GF-A | **C3020560** | Extended |
 | J_BAT1 | S2B-PH-SM4-TB | **C295747** | Extended; DNP OK wart SKU |
-| J_STEP1/2, J_PWR1 | TE 2383941-6 | **C3816695** | SMD 3.81 mm 7 A; watch shortfall |
+| J_STEP1/2, J_PWR1 | WJ124-3.81-06P | **C69810** | THT 3.81 mm wave; replaces TE C3816695 |
 | JP_VM1, JP_VM2 | XFCN PZ254V-11-02P | **C492401** | Extended wave; 1×2 male 2.54 mm |
 | JP_V+1 | BOOMELE 2.54-1*3P | **C49257** | Extended wave; 1×3 male |
 | J_SWD1 | Hanbo HB-PH3-25415PB2GOP | **C6332198** | Extended wave; 1×5 male |
@@ -59,7 +59,7 @@ Prefer LCSC / JLCPCB assembly. **Verify live stock and LCSC codes before order.*
 | RPROG1 | 2k 0603 | **C22975** | Basic |
 | RVREF1/2 | 1k 0603 | **C21190** | Basic — VREF divider bottom (with RVRF1/2) |
 | RVRF1/2 | 16.5k 0603 | **C23226** | Basic — VREF divider top from local 5VOUT (~0.29 V → ~2.0 A FS @ 0.10 Ω; UART sets 1–1.5 A typical) |
-| RSA/RSB | CSR1206FKR100 | **C346768** | Extended SMD **0.10 Ω** ±1% 0.5 W — not THT; ~0.4 W @ 2 A RMS |
+| RSA/RSB | LRAN12CJTR100 | **C50314668** | Extended SMD **0.10 Ω** ±5% 1 W — not THT; replaces C346768 (stock) |
 | PWR1, CHG1, USR1 | KT-0603R | **C2286** | Basic red; recolor at order OK |
 
 ## Rejected auto-matches (do not re-accept)
@@ -83,7 +83,7 @@ Male pin headers are locked above for **wave soldering** with the rest of THT.
 
 | Decision | Choice |
 |----------|--------|
-| Screw current | **7 A** TE 2383941-6 |
+| Screw current | **C69810** WJ124-3.81-06P THT (was TE 2383941-6) |
 | Charger | **MCP73871** (not TP4056) |
 | VIN max | **18 V** → **SMBJ24A** |
 | DC inlet | **C84007** DC-005C (5.5×2.0 mate, 3 A) on `VIN_RAW` parallel with screw |

@@ -9,7 +9,7 @@
 		(date "2026-11-25")
 		(rev "0.18")
 		(company "coconnor55")
-		(comment 1 "JLCPCB: Raytac C5118826, TMC C465949, TE C3816695, MCP73871 C5121473, AP63205 C2071056")
+		(comment 1 "JLCPCB: Raytac C5118826, TMC C2150710, WJ124 C69810, MCP73871 C5121473, AP63205 C2071056")
 		(comment 2 "Power path + sense Rs; CC Rd; stackup docs/STACKUP.md")
 	)
 	(lib_symbols
@@ -7812,7 +7812,7 @@
 				)
 			)
 		)
-		(property "Value" "TE_2383941-6"
+		(property "Value" "WJ124-3.81-06P"
 			(at 38 95.08 0)
 			(effects
 				(font
@@ -7820,7 +7820,7 @@
 				)
 			)
 		)
-		(property "Footprint" "AdeptBT:TE_2383945-6_1x06_P3.81mm_SMD"
+		(property "Footprint" "AdeptBT:WJ124-3.81-06P_THT"
 			(at 38 90 0)
 			(hide yes)
 			(effects
@@ -11366,7 +11366,7 @@
 				)
 			)
 		)
-		(property "Value" "TE_2383941-6"
+		(property "Value" "WJ124-3.81-06P"
 			(at 155 315.08 0)
 			(effects
 				(font
@@ -11374,7 +11374,7 @@
 				)
 			)
 		)
-		(property "Footprint" "AdeptBT:TE_2383945-6_1x06_P3.81mm_SMD"
+		(property "Footprint" "AdeptBT:WJ124-3.81-06P_THT"
 			(at 155 310 0)
 			(hide yes)
 			(effects
@@ -12374,7 +12374,7 @@
 				)
 			)
 		)
-		(property "Value" "TE_2383941-6"
+		(property "Value" "WJ124-3.81-06P"
 			(at 345 315.08 0)
 			(effects
 				(font
@@ -12382,7 +12382,7 @@
 				)
 			)
 		)
-		(property "Footprint" "AdeptBT:TE_2383945-6_1x06_P3.81mm_SMD"
+		(property "Footprint" "AdeptBT:WJ124-3.81-06P_THT"
 			(at 345 310 0)
 			(hide yes)
 			(effects
