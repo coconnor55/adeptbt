@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gen_adeptbt_sch.py — Generate AdeptBT schematic rev 0.14 (traditional wired).
+"""gen_adeptbt_sch.py — Generate AdeptBT schematic rev 0.17 (traditional wired).
 
 Reads lib_symbols from the pre-redraw snapshot and connectivity from the
 exported JSON.  Places components in functional blocks with wires for local
@@ -263,7 +263,7 @@ def main() -> None:
     T.append(txt("Power path", 25, 22))
     T.append(
         txt(
-            "AdeptBT rev 0.14 — JLCPCB-first schematic\\n"
+            "AdeptBT rev 0.17 — JLCPCB-first schematic\\n"
             "MCU U1 Raytac MDBT50Q-1MV2  |  U2/U3 TMC2209-LA\\n"
             "U4 AP63205  |  U5 MCP73871  |  U6 AMS1117\\n"
             "VIN_RAW\\u2192F1\\u2192Q1\\u2192D1\\u2192VIN\\u2192buck\\u2192+5V\\u2192LDO\\u2192+3V3",
@@ -698,7 +698,10 @@ def main() -> None:
              x + 25, y + 10)
         vres(f"RSB{suffix}", "0.10", fp_r12, f"BRB_{suffix}", "GND",
              x + 35, y + 10)
-        vres(f"RVREF{suffix}", "10k", fp_r06, f"VREF_{suffix}", "GND",
+        # Fixed VREF divider from local 5VOUT (~0.29 V → ~2.0 A FS @ 0.10 Ω); UART scales to 1–1.5 A typical.
+        vres(f"RVRF{suffix}", "16.5k", fp_r06, f"5VOUT{suffix}", f"VREF_{suffix}",
+             x + 45, y)
+        vres(f"RVREF{suffix}", "1k", fp_r06, f"VREF_{suffix}", "GND",
              x + 45, y + 10)
 
         # Stepper connector

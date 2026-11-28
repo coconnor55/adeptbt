@@ -1,13 +1,13 @@
 (kicad_sch
 	(version 20260306)
 	(generator "gen_adeptbt_sch")
-	(generator_version "0.14")
+	(generator_version "0.18")
 	(uuid "46fc2e97-3959-4095-a2dc-23d7ed974c68")
 	(paper "A2")
 	(title_block
 		(title "AdeptBT")
 		(date "2026-11-25")
-		(rev "0.14")
+		(rev "0.18")
 		(company "coconnor55")
 		(comment 1 "JLCPCB: Raytac C5118826, TMC C465949, TE C3816695, MCP73871 C5121473, AP63205 C2071056")
 		(comment 2 "Power path + sense Rs; CC Rd; stackup docs/STACKUP.md")
@@ -11299,7 +11299,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "1k"
 			(at 145 325.08 0)
 			(effects
 				(font
@@ -12129,7 +12129,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "1k"
 			(at 335 325.08 0)
 			(effects
 				(font
@@ -12178,6 +12178,184 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 145 305 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "80284e12-03bd-4001-b2ff-f5e57ebe8eaa")
+		(property "Reference" "RVRF1"
+			(at 145 299.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "16.5k"
+			(at 145 310.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 145 305 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 145 305 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 145 305 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2a83db3d-1be6-4f16-9657-9dc9209cf054")
+		)
+		(pin "2"
+			(uuid "1d982bc9-822d-439c-8b8e-944d5990d32e")
+		)
+		(instances
+			(project "adeptbt"
+				(path "/46fc2e97-3959-4095-a2dc-23d7ed974c68"
+					(reference "RVRF1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "5VOUT1"
+		(shape passive)
+		(at 145 301.19 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a99a6d5b-ca5d-48ce-a384-a3364d0699c3")
+	)
+	(global_label "VREF_1"
+		(shape passive)
+		(at 145 308.81 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "06c65899-9825-4ce4-9470-85e09a4f8965")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 335 305 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7320bc37-986a-4a8c-bb41-fba08ef02b44")
+		(property "Reference" "RVRF2"
+			(at 335 299.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "16.5k"
+			(at 335 310.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 335 305 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 335 305 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 335 305 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b098ffbd-79a1-4cce-ba13-a26e5267ce74")
+		)
+		(pin "2"
+			(uuid "ad18c5fa-a6e7-4639-b330-8b8f677dc903")
+		)
+		(instances
+			(project "adeptbt"
+				(path "/46fc2e97-3959-4095-a2dc-23d7ed974c68"
+					(reference "RVRF2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "5VOUT2"
+		(shape passive)
+		(at 335 301.19 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b5f6528c-2f7d-4859-9f95-b62b03b99a33")
+	)
+	(global_label "VREF_2"
+		(shape passive)
+		(at 335 308.81 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d3b9408e-58c5-45f0-b21d-5b19a77b3a6f")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x06")

@@ -163,6 +163,10 @@ Outline size is **85.6×53.98**. Sheet placement on landscape A4 is owned by `to
 
 User “move board to center of schematic” with an A4 pcbnew screenshot = translate the PCB on the A4 page. Do not shift `adeptbt.kicad_sch`.
 
+## 2026-11-28 — TMC VREF divider/trimpot before route (not after)
+
+TMC2209 current needs a real VREF (divider from `5VOUT`, or a trimpot) even when UART sets `IRUN`. A lone R to GND leaves VREF≈0. **Catch this in schematic review before Freeroute / dense hand route** — adding `RVRF1/2` after the TMC neighborhood is filled is far harder. Prefer: `5VOUT`→16.5k→`VREF`→1k→GND (~0.29 V → ~2.0 A FS @ 0.10 Ω) + UART for 1–1.5 A typical; or leave courtyard for a pot if field trim is required. Size the fixed divider for the **max** current you may need — you cannot raise current above VREF full-scale without changing parts.
+
 ## 2026-11-28 — pour_gnd must not overwrite named nets; stitch must clear signals
 
 `assign_gnd_pads` must never `SetNet(GND)` on a pad that already has a non-GND name (C10/C11/C20/C21 pin2 are CPI/VM). Skip stitch vias that fail 0.2 mm clearance to non-GND copper. `ant_keepout`: fab y≥50.5 and x≤20.5 (clears J_SWD); ban copper pour only (allow existing tracks).
@@ -178,3 +182,8 @@ User “move board to center of schematic” with an A4 pcbnew screenshot = tran
 ## 2026-11-28 — gnd_pad_vias pad size must be board-XY
 
 `GetSize()` is pad-local. For via clearance / exit distance use board-axis extents (swap on 90°/−90°). Unrotated size on a −90° electrolytic places the via on the pad. Do not move parts to clear a via-in-pad mistake.
+
+## 2026-11-28 — KiCad refdes: no letter after the number
+
+**Trigger:** Update PCB / netlist says the schematic is not fully annotated, but no `?` refs exist.
+**Action:** Do not use a trailing letter after the digit (e.g. `RVRF1A`). KiCad treats that as a unit suffix and fails annotation. Use `RVRF1`/`RVRF2` or put letters before the number (`RVRFA1`). Never put `+` in a refdes either (`JP_V+1` is fragile).

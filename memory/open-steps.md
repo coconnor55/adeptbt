@@ -3,7 +3,7 @@
 - ~~Finish Freerouting leftovers (VM/CHG_STAT/D2/D3/SWD, track_width, ant keepout).~~ Done PCB **3.5**: leftover Freerouting pass + widen 0.2 mm + ant_keepout y≥50.5 + GND_F FULL; DRC unconnected **4** (GND_F pour islands only — no open pad nets); shorts/track_width/items_not_allowed **0**. Snapshot: `hardware/snapshots/freeroute-leftover-3.5.kicad_pcb`. Optional: stitch remaining F.Cu GND islands in pcbnew without crossing +5V.
 - Routing (path B): net classes PowerHV/PowerLV/Signal in `adeptbt.kicad_pro`. Stub auto-router `tools/route_priority.py` leaves clearance/shorts on this density — do **not** treat a full auto pass as fab-ready. Prefer Freerouting for leftovers. Snapshot: `hardware/snapshots/pre-route-2026-11-24.kicad_pcb`.
 - Sch **0.14** / PCB **3.35**. Annotate: **Keep existing**. Reload from disk after SES import.
-- **Routing (active):** PCB **3.70** — GND poured (F FULL + B thermal + In1/In2 solid; ant_keepout pour-only). Post-pour DRC: shorting/clearance/unconnected/items_not_allowed **0**. Remaining: USB GCT hole_clearance×4, silk warnings, hole_to_hole×1. Next: fab tidy / Gerbers when ready.
+- **Routing (active):** Pre-pour PCB **3.73** — `RVRF1/2` **16.5k** / `RVREF` **1k** (~2.0 A FS; UART 1–1.5 A typical). Finish hand place/route of dividers, then `pour_gnd`. Poured snap: `poured-3.70-before-restore.kicad_pcb`.
 - **Standing:** “End of script” for the vias path = `gnd_pad_vias --wipe` **and** Specctra DSN export + class rewrite — stop before launching Freerouting unless asked.
 - Confirm TE 2383941-6 pad geometry vs datasheet (current footprint is approximate). Owner: `hardware/libs/AdeptBT.pretty/TE_2383945-6_…`.
 - ~~Fill blank LCSC rows in assembly BOM.~~ Done for SMT + male headers (wave).
@@ -15,7 +15,7 @@
 - Body keep-away / front silk labels: still tidy in pcbnew if desired. J_USB pads past Edge.Cuts intentional for mid-mount.
 - Optional: nudge hand `J_BAT` / `J_DC` / `C31` to clear 1 mm body keep-away (still colliding).
 - Optional: leave BAT/MCP73871 DNP note on scanner fab variant / assembly drawing.
-- Tune `RVREF1`/`RVREF2` (10k placeholder) for motor current before fab.
+- **VREF divider (sch 0.18):** `5VOUT`→**RVRF1/2 16.5k**→`VREF`→**RVREF 1k**→GND (~2.0 A FS @ 0.10 Ω; UART sets 1–1.5 A typical). Same fixed parts for film scanner and 24 V / ~2 A slider peak.
 - ~~Sch ERC connectivity (Y-flip labels, LED series, CC Rd, U5 ties, MS/VREF, NC).~~ Done sch rev 0.7 — ERC errors 0; PCB nets 311 pads; RCC1/2 + RVREF1/2 placed.
 - ~~Mounting hole refs M1–M4; jumpers on schematic.~~ Done sch 0.8 / PCB 2.17 — `H*`→`M*`; `JP_V+`/`JP_VM1`/`JP_VM2` + `M1`–`M4` on sch.
 - ~~Rebuild floorplan: power UL, MCU LL ant S, steppers R; pin silk 1.25 mm; silk+body clear.~~ Done PCB rev 2.5 (`check_silk` silk+body+pad×pad clean; J_DC on-board; U1 tip flush LL; STEP clear of H2/H4; GND poured).

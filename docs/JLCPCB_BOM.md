@@ -57,7 +57,8 @@ Prefer LCSC / JLCPCB assembly. **Verify live stock and LCSC codes before order.*
 | R2–R6 | 1k 0603 | **C21190** | Basic |
 | RCC1/2 | 5.1k 0603 | **C23186** | Basic |
 | RPROG1 | 2k 0603 | **C22975** | Basic |
-| RVREF1/2 | 10k 0603 | **C25804** | Basic |
+| RVREF1/2 | 1k 0603 | **C21190** | Basic — VREF divider bottom (with RVRF1/2) |
+| RVRF1/2 | 16.5k 0603 | **C23226** | Basic — VREF divider top from local 5VOUT (~0.29 V → ~2.0 A FS @ 0.10 Ω; UART sets 1–1.5 A typical) |
 | RSA/RSB | CSR1206FKR100 | **C346768** | Extended SMD **0.10 Ω** ±1% 0.5 W — not THT; ~0.4 W @ 2 A RMS |
 | PWR1, CHG1, USR1 | KT-0603R | **C2286** | Basic red; recolor at order OK |
 

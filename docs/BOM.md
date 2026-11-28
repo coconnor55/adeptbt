@@ -18,6 +18,8 @@ Exact LCSC/DigiKey PNs locked at fab time; functional list:
 | D2 D3 | 2 | 1N4148W flyback — **C81598** |
 | F1 | 1 | PPTC ~2 A hold on VIN (1812) |
 | RSA1 RSB1 RSA2 RSB2 | 4 | **0.10 Ω** sense (1206) — **C346768** |
+| RVREF1 RVREF2 | 2 | 1 kΩ 0603 — VREF divider to GND |
+| RVRF1 RVRF2 | 2 | 16.5 kΩ 0603 — VREF divider from TMC `5VOUT` (~2.0 A FS; UART sets 1–1.5 A typical) |
 | RPROG1 | 1 | 2 kΩ MCP73871 PROG1 (~500 mA) |
 | J_USB | 1 | USB-C receptacle (16-pin mid-mount or equivalent) |
 | J_BAT | 1 | JST-PH 2.0 2-pin SMD |

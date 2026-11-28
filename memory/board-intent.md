@@ -8,6 +8,8 @@ Battery + MCP73871 + JST stay on the PCB even when unused: BOM delta is negligib
 
 VIN may go to **18 V** (auto). Wall-wart inlet is **C84007** DC-005C (**5.5×2.0** mate, 3 A) barrel (`J_DC`) in parallel with screw `VIN_RAW`.
 
+**24 V VIN (2026-11-28, postponed):** Same-footprint BOM path exists (SMBJ28/30A-class, higher-Vds SOT-23 P-FET, 35/50 V in 6.3×5.3 cans; AP63205 stays). No footprint/layout change required. Deferred — ship **18 V VIN** first. Slider 24 V motors: either later BOM variant on one wart, or **JP_VM EXT** + second supply (extra jack/wiring). Prefer single-wart UX long-term via the BOM variant when ready.
+
 Related EcoSpring / pump work was a prior chat seed; AdeptBT is the shared motion+I/O board, not EcoSpring-specific.
 
 **J_STEP pin order (2026-11-27):** Keep `A1 A2 B1 B2 VM GND`. Rejected A2↔B1 swap; coils stay A1+A2 and B1+B2 (TMC OA/OB).
