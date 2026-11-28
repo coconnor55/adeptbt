@@ -187,3 +187,8 @@ TMC2209 current needs a real VREF (divider from `5VOUT`, or a trimpot) even when
 
 **Trigger:** Update PCB / netlist says the schematic is not fully annotated, but no `?` refs exist.
 **Action:** Do not use a trailing letter after the digit (e.g. `RVRF1A`). KiCad treats that as a unit suffix and fails annotation. Use `RVRF1`/`RVRF2` or put letters before the number (`RVRFA1`). Never put `+` in a refdes either (`JP_V+1` is fragile).
+
+## 2026-11-28 — pour stitch vias must hole-check existing GND vias
+
+**Trigger:** After `pour_gnd`, DRC reports `hole_to_hole` with actual 0.0 mm between two GND vias.
+**Action:** `stitch_blocked` must reject candidates within drill radii + 0.25 mm of *any* existing via, including same-net GND. Skipping all GND copper lets stitch points land on prior stitches.

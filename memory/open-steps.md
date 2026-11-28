@@ -3,7 +3,7 @@
 - ~~Finish Freerouting leftovers (VM/CHG_STAT/D2/D3/SWD, track_width, ant keepout).~~ Done PCB **3.5**: leftover Freerouting pass + widen 0.2 mm + ant_keepout y≥50.5 + GND_F FULL; DRC unconnected **4** (GND_F pour islands only — no open pad nets); shorts/track_width/items_not_allowed **0**. Snapshot: `hardware/snapshots/freeroute-leftover-3.5.kicad_pcb`. Optional: stitch remaining F.Cu GND islands in pcbnew without crossing +5V.
 - Routing (path B): net classes PowerHV/PowerLV/Signal in `adeptbt.kicad_pro`. Stub auto-router `tools/route_priority.py` leaves clearance/shorts on this density — do **not** treat a full auto pass as fab-ready. Prefer Freerouting for leftovers. Snapshot: `hardware/snapshots/pre-route-2026-11-24.kicad_pcb`.
 - Sch **0.14** / PCB **3.35**. Annotate: **Keep existing**. Reload from disk after SES import.
-- **Routing (active):** Pre-pour PCB **3.73** — `RVRF1/2` **16.5k** / `RVREF` **1k** (~2.0 A FS; UART 1–1.5 A typical). Finish hand place/route of dividers, then `pour_gnd`. Poured snap: `poured-3.70-before-restore.kicad_pcb`.
+- **Routing (active):** PCB **3.74** GND poured after VREF dividers (`RVRF`/`RVREF`). Pre-pour snap: `pre-pour-3.73.kicad_pcb`. Prior poured snap: `poured-3.70-before-restore.kicad_pcb`.
 - **Standing:** “End of script” for the vias path = `gnd_pad_vias --wipe` **and** Specctra DSN export + class rewrite — stop before launching Freerouting unless asked.
 - Confirm TE 2383941-6 pad geometry vs datasheet (current footprint is approximate). Owner: `hardware/libs/AdeptBT.pretty/TE_2383945-6_…`.
 - ~~Fill blank LCSC rows in assembly BOM.~~ Done for SMT + male headers (wave).

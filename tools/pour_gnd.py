@@ -184,26 +184,35 @@ def add_ant_keepout(board):
 
 
 def stitch_blocked(board, x: float, y: float) -> bool:
-    """True if a 0.6 mm stitch via here fails 0.2 mm clearance to non-GND copper."""
+    """True if a 0.6/0.3 mm stitch via fails copper clearance or hole-to-hole."""
     import pcbnew
     import math
 
     via_r = 0.3
+    drill_r = 0.15
     rule = 0.2
+    hole_rule = 0.25
     for t in board.GetTracks():
         net = t.GetNetname()
-        if net in ("GND", ""):
-            continue
-        need = via_r + rule
         if t.GetClass() == "PCB_VIA":
             p = t.GetPosition()
+            dist = math.hypot(pcbnew.ToMM(p.x) - x, pcbnew.ToMM(p.y) - y)
+            other_drill_r = pcbnew.ToMM(t.GetDrill()) * 0.5
+            # Same-net GND vias: still enforce hole-to-hole.
+            if dist < drill_r + other_drill_r + hole_rule:
+                return True
+            if net in ("GND", ""):
+                continue
             try:
                 other_r = pcbnew.ToMM(t.GetWidth(pcbnew.F_Cu)) * 0.5
             except TypeError:
                 other_r = pcbnew.ToMM(t.GetWidth()) * 0.5
-            if math.hypot(pcbnew.ToMM(p.x) - x, pcbnew.ToMM(p.y) - y) < need + other_r:
+            if dist < via_r + rule + other_r:
                 return True
             continue
+        if net in ("GND", ""):
+            continue
+        need = via_r + rule
         s, e = t.GetStart(), t.GetEnd()
         x0, y0 = pcbnew.ToMM(s.x), pcbnew.ToMM(s.y)
         x1, y1 = pcbnew.ToMM(e.x), pcbnew.ToMM(e.y)
