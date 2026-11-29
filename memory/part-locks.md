@@ -31,3 +31,7 @@ Footprint file `TE_2383945-6_…` is **geometry only** (same 3.81 mm pitch); sil
 2026-11-25. Jumper shunts ×3: BOOMELE capped **C100114**. Only three jumper sites on the board; accessory (not CPL).
 
 2026-11-28. Shunt BOM refs **SHUNT1–3** (not `JP_V+1`/`JP_VM*`) — JLCPCB rejects repeated designators.
+
+2026-11-28. RVRF1/2 **16.5k** Uni-Royal **C22812** (`0603WAF1652T5E`). Never **C23226** (that is 66.5Ω).
+
+2026-11-29. **J_USB1 C3020560** stays a **manual tick** on JLCPCB matching (Assembly Difficulty High). Do not chase BOM Footprint/model strings to force auto-check. Preview placement OK on PCB **3.94**.

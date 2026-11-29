@@ -1,10 +1,16 @@
 # AdeptBT — JLCPCB assembly BOM
 
-Owner for PCBA quotes. Generated from schematic `hardware/adeptbt.kicad_sch` / PCB **3.83**.
+Owner for PCBA quotes. Generated from schematic `hardware/adeptbt.kicad_sch` / PCB **3.94**.
 
 **Upload file:** [`JLCPCB_ASSEMBLY_BOM.csv`](JLCPCB_ASSEMBLY_BOM.csv) (working owner)  
 **CPL (positions):** [`JLCPCB_CPL.csv`](JLCPCB_CPL.csv) (same as `hardware/exports/adeptbt_cpl.csv`)  
-**Versioned upload set (must match Gerber ZIP digits):** `adeptbt-383-JLCPCB.zip` + [`adeptbt-383-JLCPCB_ASSEMBLY_BOM.csv`](adeptbt-383-JLCPCB_ASSEMBLY_BOM.csv) + [`adeptbt-383-JLCPCB_CPL.csv`](adeptbt-383-JLCPCB_CPL.csv) (also in [`adeptbt-383-BOM.zip`](adeptbt-383-BOM.zip))
+**Versioned upload set (must match Gerber ZIP digits):** `adeptbt-394-JLCPCB.zip` + [`adeptbt-394-JLCPCB_ASSEMBLY_BOM.csv`](adeptbt-394-JLCPCB_ASSEMBLY_BOM.csv) + [`adeptbt-394-JLCPCB_CPL.csv`](adeptbt-394-JLCPCB_CPL.csv) (also in [`adeptbt-394-BOM.zip`](adeptbt-394-BOM.zip))
+
+### Coordinate frame (one only)
+
+PCB, Gerbers, and CPL use the **KiCad sheet frame** (plot without drill/place origin): Mid X = X, Mid Y = −Y. `BOARD_OX`/`BOARD_OY` only place the outline on A4 — they are not a fab origin. Do not convert to board-local coordinates.
+
+**JLCPCB conversion** (stable, only these steps): rename columns → KiCad footprint-origin Mid → add preview-proven [`jlcpcb_cpl_corrections.csv`](jlcpcb_cpl_corrections.csv). Regenerate with `tools/gen_jlcpcb_cpl.py`. Do not use pad-bbox center or blanket rotation DBs without a preview check.
 
 ### CPL format (JLCPCB)
 
@@ -12,14 +18,14 @@ KiCad’s raw pos CSV (`Ref,PosX,PosY,Rot,Side`) is **rejected**. Use columns:
 
 `Designator,Mid X,Mid Y,Layer,Rotation`
 
-with `Top`/`Bottom`, millimetres (optional `mm` suffix). Mid X/Y must use the **same origin as the Gerbers** (this package: sheet origin — keep KiCad’s negated Y; do not subtract `BOARD_OX`/`BOARD_OY`).
+with `Top`/`Bottom`, millimetres (optional `mm` suffix).
 
 Prefer LCSC / JLCPCB assembly. **Verify live stock and LCSC codes before order.** Blank `LCSC Part #` means THT hand-solder or not locked.
 
 ## Quote package
 
-1. `hardware/gerbers/adeptbt-383-JLCPCB.zip` (Gerbers + drill + versioned BOM/CPL).
-2. If JLCPCB asks for BOM/CPL separately: `adeptbt-383-JLCPCB_ASSEMBLY_BOM.csv` and `adeptbt-383-JLCPCB_CPL.csv` (same `383` as the Gerber ZIP). Do not mix with an older rev.
+1. `hardware/gerbers/adeptbt-394-JLCPCB.zip` (Gerbers + drill + versioned BOM/CPL).
+2. If JLCPCB asks for BOM/CPL separately: `adeptbt-394-JLCPCB_ASSEMBLY_BOM.csv` and `adeptbt-394-JLCPCB_CPL.csv` (same `387` as the Gerber ZIP). Do not mix with an older rev.
 3. Order: **Standard PCBA** + **X-ray** (Raytac + TMC2209 QFN).
 
 ## Locked LCSC (do not substitute without a decision)
@@ -37,7 +43,7 @@ Prefer LCSC / JLCPCB assembly. **Verify live stock and LCSC codes before order.*
 | D2, D3 | 1N4148W | **C81598** | Basic |
 | L1 | LQH66SN4R7M03L | **C703091** | Extended |
 | F1 | SMD1812-200C-30V | **C2760293** | Extended 2 A hold |
-| J_USB1 | USB4105-GF-A | **C3020560** | Extended |
+| J_USB1 | USB4105-GF-A | **C3020560** | Extended; Footprint=`SMD`; Assembly Difficulty High — may need manual check |
 | J_BAT1 | S2B-PH-SM4-TB | **C295747** | Extended; DNP OK wart SKU |
 | J_STEP1/2, J_PWR1 | WJ124-3.81-06P | **C69810** | THT 3.81 mm wave; replaces TE C3816695 |
 | JP_VM1, JP_VM2 | XFCN PZ254V-11-02P | **C492401** | Extended wave; 1×2 male 2.54 mm |
@@ -57,9 +63,9 @@ Prefer LCSC / JLCPCB assembly. **Verify live stock and LCSC codes before order.*
 | RCC1/2 | 5.1k 0603 | **C23186** | Basic |
 | RPROG1 | 2k 0603 | **C22975** | Basic |
 | RVREF1/2 | 1k 0603 | **C21190** | Basic — VREF divider bottom (with RVRF1/2) |
-| RVRF1/2 | 16.5k 0603 | **C23226** | Basic — VREF divider top from local 5VOUT (~0.29 V → ~2.0 A FS @ 0.10 Ω; UART sets 1–1.5 A typical) |
+| RVRF1/2 | 16.5k 0603 | **C22812** | Extended Uni-Royal 0603WAF1652T5E — VREF top (~0.29 V → ~2.0 A FS @ 0.10 Ω). **Not C23226** (that is 66.5 Ω) |
 | RSA/RSB | LRAN12CJTR100 | **C50314668** | Extended SMD **0.10 Ω** ±5% 1 W — not THT; replaces C346768 (stock) |
-| PWR1, CHG1, USR1 | KT-0603R | **C2286** | Basic red; recolor at order OK |
+| PWR1, CHG1, USR1 | KT-0603R | **C2286** | Basic red; BOM Footprint=`LED-SMD_L1.6-W0.8-R-RD`; CPL LED rot 0 (not +180); split rows by prefix |
 
 ## Rejected auto-matches (do not re-accept)
 
@@ -73,7 +79,7 @@ Prefer LCSC / JLCPCB assembly. **Verify live stock and LCSC codes before order.*
 
 | Designator | Part |
 |------------|------|
-| J_DC1 | **C84007** HRO DC-005C-20A (3 A; 5.5×2.0 mate). Footprint `BarrelJack_HRO_DC-005C-20A_Horizontal` |
+| J_DC1 | **C84007** HRO DC-005C-20A (3 A; 5.5×2.0 mate). BOM Footprint=`DC-IN-TH_DC-005C-20A` (EasyEDA) |
 | M1–M4 | M2 holes — mechanical only (omit from assembly BOM) |
 
 Male pin headers are locked above for **wave soldering** with the rest of THT.

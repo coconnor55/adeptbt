@@ -1,7 +1,8 @@
 """AdeptBT board outline on the A4 sheet (pcbnew mm).
 
-Fab size is fixed. Sheet origin is the Edge.Cuts lower-left after centering
-on landscape A4 (297×210). Owner for OX/OY/W/H used by PCB tools.
+Fab size is fixed. OX/OY are the Edge.Cuts origin on landscape A4 (297×210).
+Owner for layout tools (pour, vias, silk). Not a second fab coordinate frame —
+Gerbers/CPL stay in sheet coordinates (see tools/gen_jlcpcb_cpl.py).
 """
 
 BOARD_OX = 105.7

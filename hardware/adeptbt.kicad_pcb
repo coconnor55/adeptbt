@@ -10,7 +10,7 @@
 	(title_block
 		(title "AdeptBT")
 		(date "2026-11-24")
-		(rev "3.83")
+		(rev "3.94")
 		(company "coconnor55")
 		(comment 1 "6×6 hole keepouts; 1 mm outline keep-away; STEP/U1 clear of screws")
 		(comment 2 "pcbnew owns placement; PWR1/CHG1/USR1; gen stopped; STACKUP.md")
@@ -18212,7 +18212,7 @@
 			)
 		)
 	)
-	(gr_text "AdeptBT rev 3.83"
+	(gr_text "AdeptBT rev 3.94"
 		(at 140.95 106.51 0)
 		(layer "B.SilkS")
 		(uuid "4c775866-50c7-43ee-8809-8ca5d14031da")

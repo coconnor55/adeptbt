@@ -216,9 +216,64 @@ TMC2209 current needs a real VREF (divider from `5VOUT`, or a trimpot) even when
 ## 2026-11-28 — CPL Mid X/Y must match Gerber origin
 
 **Trigger:** JLCPCB “component may be offset” / auto-align after a board-local CPL (`px−BOARD_OX`, `py−BOARD_OY`) while Gerbers were plotted from the sheet origin (Edge.Cuts at X105.7,Y−78).
-**Action:** Export pos and Gerbers from the same origin. For this board’s sheet-origin Gerbers, CPL Mid X/Y = KiCad PosX/PosY (negative Y kept). Do not rewrite to board-local positive coordinates.
+**Action:** One frame only — KiCad sheet = Gerbers = CPL (`Mid X=X`, `Mid Y=−Y`). Never subtract `BOARD_OX`/`BOARD_OY`. JLCPCB conversion is columns + pad-center Mid + `jlcpcb_cpl_corrections.csv` via `tools/gen_jlcpcb_cpl.py`.
 
 ## 2026-11-28 — JLCPCB BOM/CPL filenames carry the same rev as the Gerber ZIP
 
 **Trigger:** Shipping or uploading PCBA files where `adeptbt-NNN-JLCPCB.zip` could be paired with an older unversioned BOM/CPL.
 **Action:** Copy BOM/CPL to `adeptbt-NNN-JLCPCB_ASSEMBLY_BOM.csv` and `adeptbt-NNN-JLCPCB_CPL.csv` (and `adeptbt-NNN-BOM.zip`) with the same `NNN` as the Gerber ZIP. Keep unversioned `docs/JLCPCB_*.csv` as the working owners.
+
+## 2026-11-28 — JLCPCB CPL needs package rotation + pad-center Mid
+
+**Trigger:** JLCPCB placement preview shows connectors/electrolytics (or other packages) rotated or shifted off pads after a raw KiCad pos export.
+**Action:** Generate CPL with `tools/gen_jlcpcb_cpl.py`: Mid X/Y = soldered-pad bbox center in Gerber coordinates; add offsets from `docs/jlcpcb_cpl_corrections.csv` (JLCKicadTools DB + per-ref connector fixes). Re-check the online 3D preview before order.
+
+## 2026-11-28 — JLCPCB CPL: footprint origin; preview-proven rotations only
+
+**Trigger:** After pad-bbox Mid and JLCKicadTools blanket rotations, headers floated off holes and SOT/QFN/TSOT (U4, Q*, U2/U3) sat beside their pads.
+**Action:** Mid X/Y = KiCad footprint origin in the sheet/Gerber frame. Put only preview-confirmed rules in `jlcpcb_cpl_corrections.csv`. Do not paste the matthewlai DB wholesale. Missing 3D for Extended parts (L1, U1, some R) is a library preview gap if the designator is still in BOM+CPL.
+
+## 2026-11-28 — SOT-23 JLC correction is +180 (not −90); Mid stays footprint origin
+
+**Trigger:** 3.85 preview: headers and U4/U5/U6/Q* pin1 wrong after stripping rotation DB; earlier −90 SOT + pad-center also failed.
+**Action:** Keep footprint-origin Mid. Use kibot angles: SOT-23/TSOT-23/SOT-223 **+180**, QFN **+270**, PinHeader_1x **+90**. Do not use matthewlai’s SOT-23 −90 for this board.
+
+## 2026-11-28 — Lock LCSC by verifying resistance (not MPN guess)
+
+**Trigger:** BOM locked `C23226` as 16.5 kΩ / `0603WAF1652T5E`; JLCPCB matched `C23226` = **66.5 Ω** / `0603WAF665JT5E`.
+**Action:** Before locking an LCSC code, open the JLCPCB/LCSC part page and confirm the value field. Correct 16.5 kΩ Uni-Royal is **C22812**. Never trust a C-code that disagrees with the MPN on that page.
+
+## 2026-11-28 — JLCPCB BOM: one designator-prefix family per row
+
+**Trigger:** JLCPCB “multiple types of parts, but one type has been matched” on a row that mixes prefixes (`R2…` with `RVREF*`, `J_PWR` with `J_STEP`, `RSA*` with `RSB*`).
+**Action:** Split into separate BOM rows that share the same LCSC. Same part is fine; mixed prefixes are not.
+
+## 2026-11-28 — CPL corrections are preview-driven per package
+
+**Trigger:** Same QFN regex fixed U5 but broke U2/U3; TSOT +180 broke U4 while SOT-23 +180 fixed Q*; CP_Elec/JST/PinHeader +90 signs were wrong.
+**Action:** Keep only rules confirmed in JLCPCB 3D. Split QFN-20 vs QFN-28. Prefer reference overrides when one LCSC family disagrees. Diode bar/− on cathode matching silk is OK; LED + on KiCad K needs +180.
+
+## 2026-11-29 — BOM Footprint column must equal JLCPCB Package
+
+**Trigger:** C3020560 matched but stayed unchecked; stock was fine (~3k).
+**Action:** Put JLCPCB **Package** (e.g. `SMD`) in the BOM Footprint column, not the KiCad footprint name. Put the exact **MFR.Part #** in Comment (no brand prefix). Package/model mismatches force a yellow confirm and leave the row unchecked.
+
+## 2026-11-29 — PinHeader CPL Mid needs pad-column center
+
+**Trigger:** JLCPCB preview showed all 1×N headers shifted up; KiCad origin is pin 1.
+**Action:** In `jlcpcb_cpl_corrections.csv`, keep PinHeader rotation and set Offset Y = (n−1)×1.27 mm (half the pin span) so Mid is the pad column center. One rule per `PinHeader_1x0N`. TSOT-23 / U4: −90 (90° CW), not +180.
+
+## 2026-11-29 — BOM Value must match JLC model for auto-check
+
+**Trigger:** C3020560 still unchecked after Footprint=`SMD` and Comment=`USB4105-GF-A`; Value was still `USB-C`.
+**Action:** Set Comment, Value, and MPN to the exact JLCPCB MFR.Part #. Footprint column = JLCPCB Package (`SMD` / `Plugin`), not the KiCad name.
+
+## 2026-11-29 — BOM Footprint = EasyEDA package title; Mid = EasyEDA origin
+
+**Trigger:** C3020560 stayed unchecked with Footprint=`SMD`; J_USB Mid at SMD pad row was too inboard; J_DC pad-bbox Mid still off.
+**Action:** Put the EasyEDA `packageDetail.title` in the BOM Footprint column (`TYPE-C-SMD_SBC-160S1A-20-S412`, `DC-IN-TH_DC-005C-20A`). Set CPL Mid to the EasyEDA footprint origin mapped onto the KiCad pads (not KiCad origin and not pad-bbox center). Fetch via `https://easyeda.com/api/products/{LCSC}/components`.
+
+## 2026-11-29 — LED-RD CPL correction is 0; check all three LEDs together
+
+**Trigger:** USR1 looked wrong after LED +180; PWR1/CHG1/USR1 share one footprint rule.
+**Action:** EasyEDA `LED-SMD_L1.6-W0.8-R-RD` → LED−RD correction **0** (not +180). Change the shared `^LED_0603` rule only; verify cathode marks on PWR1, CHG1, and USR1 in the same preview. BOM Comment/Value/MPN=`KT-0603R`, Footprint=EasyEDA LED title. Split LED rows stay (different prefixes); same LCSC on multiple rows may still need a manual tick.

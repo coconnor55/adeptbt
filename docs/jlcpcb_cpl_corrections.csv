@@ -1,0 +1,24 @@
+# Pattern matches footprint name (after lib:), or exact LCSC / Reference.
+# Rotation degrees are added to KiCad orientation for JLCPCB CPL (CCW).
+# Offset X/Y are footprint-local mm; applied in KiCad sheet XY, then Mid Y = -Y.
+# Coordinates stay in the sheet/Gerber frame — never BOARD_OX/OY board-local.
+# Mid = KiCad footprint origin unless a preview-proven Offset moves it.
+# Longer footprint regex match wins. Reference/LCSC outrank footprint.
+# 2026-11-29: J_USB/J_DC Mid = EasyEDA package origin (pad-aligned), not KiCad origin / pad-bbox.
+Kind,Pattern,Rotation,Offset X,Offset Y,Notes
+footprint,^SOT-223,180,0,0,preview OK — U6
+footprint,^SOT-23,180,0,0,preview OK — Q1 Q2 Q3 (not TSOT)
+footprint,^TSOT-23,-90,0,0,U4 preview 90 CW
+footprint,^QFN-20,270,0,0,preview OK — U5 only; not QFN-28
+# LED C2286 EasyEDA LED-SMD_L1.6-W0.8-R-RD: LED−RD → 0° (not +180). All three PWR1/CHG1/USR1 same rule.
+footprint,^LED_0603,0,0,0,LED-RD → 0; was +180 — USR1 body vs R6; check cathode mark on all three
+footprint,^PinHeader_1x02,-90,0,1.27,preview OK — pin1→pad center
+footprint,^PinHeader_1x03,-90,0,2.54,preview OK — pin1→pad center
+footprint,^PinHeader_1x05,-90,0,5.08,preview OK — pin1→pad center
+footprint,^PinHeader_1x06,-90,0,6.35,preview OK — pin1→pad center
+footprint,^PinHeader_1x07,-90,0,7.62,preview OK — pin1→pad center
+reference,J_PWR1,90,0,0,C69810 WJ124
+reference,J_STEP1,90,0,0,C69810 WJ124
+reference,J_STEP2,90,0,0,C69810 WJ124
+reference,J_USB1,0,0,-1.31,Mid→EasyEDA origin (SMD row − 2.37mm); was −3.68 too inboard
+reference,J_DC1,90,2.35,3.325,Mid→EasyEDA origin (pad1/2 midline ±2.35); keep +90
