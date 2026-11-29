@@ -1,10 +1,10 @@
 # AdeptBT board versions
 
-Owner for **board letter** releases (A, B, …). PCB fab rev (`x.y.z` in `hardware/adeptbt.kicad_pcb`) is separate and can move under a letter until the next letter ships.
+Owner for **board letter** releases (A, B, …). PCB fab rev (`x.y.z` in `hardware/adeptbt.kicad_pcb`) is separate and can move under a letter until the next letter ships. Put **SHIP** next to the PCB rev that was actually ordered.
 
 | Board | Role | PCB rev | Git tag | JLCPCB package |
 | --- | --- | --- | --- | --- |
-| **A** | Base credit-card multipurpose controller | **3.94** | `A` | [`hardware/gerbers/adeptbt-394-JLCPCB.zip`](hardware/gerbers/adeptbt-394-JLCPCB.zip) |
+| **A** | Base credit-card multipurpose controller | **3.96** | `A` | [`hardware/gerbers/adeptbt-396-JLCPCB.zip`](hardware/gerbers/adeptbt-396-JLCPCB.zip) |
 
 ## Board A
 

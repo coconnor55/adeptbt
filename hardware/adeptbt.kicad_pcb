@@ -10,7 +10,7 @@
 	(title_block
 		(title "AdeptBT")
 		(date "2026-11-24")
-		(rev "3.94")
+		(rev "3.96")
 		(company "coconnor55")
 		(comment 1 "6×6 hole keepouts; 1 mm outline keep-away; STEP/U1 clear of screws")
 		(comment 2 "pcbnew owns placement; PWR1/CHG1/USR1; gen stopped; STACKUP.md")
@@ -317,7 +317,7 @@
 		(descr "Ningbo Kangnex WJ124-3.81-06P-14-00A / JLCPCB C69810 — 6P screw terminal THT 3.81mm. Pad centers match prior TE SMD so board origin/nets stay. Drill/pad from Phoenix MKDS-1-6-3.81 class (1.1/2.0).")
 		(tags "screw terminal THT WJ124 3.81mm C69810")
 		(property "Reference" "J_STEP1"
-			(at 0 -5.2 0)
+			(at 14.8 3.04 0)
 			(layer "F.SilkS")
 			(uuid "432df1ab-fa3f-44c9-ac85-cb3e758faafe")
 			(effects
@@ -6090,7 +6090,7 @@
 		(descr "Ningbo Kangnex WJ124-3.81-06P-14-00A / JLCPCB C69810 — 6P screw terminal THT 3.81mm. Pad centers match prior TE SMD so board origin/nets stay. Drill/pad from Phoenix MKDS-1-6-3.81 class (1.1/2.0).")
 		(tags "screw terminal THT WJ124 3.81mm C69810")
 		(property "Reference" "J_STEP2"
-			(at 0 -5.2 180)
+			(at -15.05 3.04 180)
 			(layer "F.SilkS")
 			(uuid "3c9eeb9b-534e-4078-a359-d58efca6f15a")
 			(effects
@@ -11491,7 +11491,7 @@
 		(descr "Ningbo Kangnex WJ124-3.81-06P-14-00A / JLCPCB C69810 — 6P screw terminal THT 3.81mm. Pad centers match prior TE SMD so board origin/nets stay. Drill/pad from Phoenix MKDS-1-6-3.81 class (1.1/2.0).")
 		(tags "screw terminal THT WJ124 3.81mm C69810")
 		(property "Reference" "J_PWR1"
-			(at 0 -5.2 0)
+			(at 14.55 4.29 0)
 			(layer "F.SilkS")
 			(uuid "c7d19ca0-a745-4f60-b08b-bd6c1e87b826")
 			(effects
@@ -17750,6 +17750,17 @@
 			)
 		)
 	)
+	(gr_text "A/3.96"
+		(at 187.5 120.75 0)
+		(layer "F.SilkS")
+		(uuid "72143241-afb8-47d3-bb53-b7aeeda3f870")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_text "+"
 		(at 119.7 90.51 0)
 		(layer "F.SilkS")
@@ -18081,7 +18092,7 @@
 		)
 	)
 	(gr_text "A1"
-		(at 162.725 89.76 0)
+		(at 162.2 89.5 0)
 		(layer "F.SilkS")
 		(uuid "152bb26c-c509-443d-886e-bbf9d6b414df")
 		(effects
@@ -18103,7 +18114,7 @@
 		)
 	)
 	(gr_text "A2"
-		(at 166.535 89.76 0)
+		(at 166.01 89.5 0)
 		(layer "F.SilkS")
 		(uuid "c310244a-9de1-4038-b21d-b6dd55773d11")
 		(effects
@@ -18125,7 +18136,7 @@
 		)
 	)
 	(gr_text "B1"
-		(at 170.345 89.76 0)
+		(at 169.82 89.5 0)
 		(layer "F.SilkS")
 		(uuid "b9b562c5-c3a4-44e9-8b3e-122835b191f9")
 		(effects
@@ -18147,7 +18158,7 @@
 		)
 	)
 	(gr_text "B2"
-		(at 174.155 89.76 0)
+		(at 173.63 89.5 0)
 		(layer "F.SilkS")
 		(uuid "03b7a7b4-6b8b-4ef5-ac37-f0c776352d93")
 		(effects
@@ -18169,7 +18180,7 @@
 		)
 	)
 	(gr_text "VM"
-		(at 177.965 89.76 0)
+		(at 177.44 89.5 0)
 		(layer "F.SilkS")
 		(uuid "3ad14f76-ad46-40b4-b5ee-ff28e7d91b3f")
 		(effects
@@ -18191,7 +18202,7 @@
 		)
 	)
 	(gr_text "GND"
-		(at 181.775 89.76 0)
+		(at 181.25 89.5 0)
 		(layer "F.SilkS")
 		(uuid "7366326a-f05b-4565-a148-ba312643bf42")
 		(effects
@@ -18212,8 +18223,8 @@
 			)
 		)
 	)
-	(gr_text "AdeptBT rev 3.94"
-		(at 140.95 106.51 0)
+	(gr_text "AdeptBT A rev 3.96"
+		(at 137.5 106.5 0)
 		(layer "B.SilkS")
 		(uuid "4c775866-50c7-43ee-8809-8ca5d14031da")
 		(effects

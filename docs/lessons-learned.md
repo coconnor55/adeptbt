@@ -277,3 +277,18 @@ TMC2209 current needs a real VREF (divider from `5VOUT`, or a trimpot) even when
 
 **Trigger:** USR1 looked wrong after LED +180; PWR1/CHG1/USR1 share one footprint rule.
 **Action:** EasyEDA `LED-SMD_L1.6-W0.8-R-RD` → LED−RD correction **0** (not +180). Change the shared `^LED_0603` rule only; verify cathode marks on PWR1, CHG1, and USR1 in the same preview. BOM Comment/Value/MPN=`KT-0603R`, Footprint=EasyEDA LED title. Split LED rows stay (different prefixes); same LCSC on multiple rows may still need a manual tick.
+
+## 2026-11-29 — PCB rev bump always rebuilds JLCPCB files
+
+**Trigger:** Numeric PCB rev (`x.y.z`) changes for a shippable board edit.
+**Action:** In the same change, regenerate Gerbers, CPL (`tools/gen_jlcpcb_cpl.py`), versioned BOM/CPL copies, and `adeptbt-NNN-JLCPCB.zip` / `adeptbt-NNN-BOM.zip` with matching digits. Update `board.md` package path to that ZIP. Do not leave the table on an older package. The user marks **SHIP** next to the rev that was actually ordered.
+
+## 2026-11-29 — KiCad gr_text: do not close the string with `")`
+
+**Trigger:** Editing back silk `gr_text` rev string breaks `kicad-cli` / LoadBoard (`Expecting '('`).
+**Action:** Keep the form `(gr_text "…text…"\n\t\t(at …)` — the `"` closes the string; the next child is `(at`. Never write `(gr_text "…")` on one line.
+
+## 2026-11-29 — Front silk A/x.y.z is part of the version owner
+
+**Trigger:** PCB numeric rev bumps (title_block / back silk).
+**Action:** Also update front lower-right `A/x.y.z` (`F.SilkS` gr_text) to the same digits. Keep title_block, back `AdeptBT A rev x.y.z`, and front `A/x.y.z` in lockstep.

@@ -1,10 +1,10 @@
 # AdeptBT — JLCPCB assembly BOM
 
-Owner for PCBA quotes. Generated from schematic `hardware/adeptbt.kicad_sch` / PCB **3.94**.
+Owner for PCBA quotes. Generated from schematic `hardware/adeptbt.kicad_sch` / PCB **3.96**.
 
 **Upload file:** [`JLCPCB_ASSEMBLY_BOM.csv`](JLCPCB_ASSEMBLY_BOM.csv) (working owner)  
 **CPL (positions):** [`JLCPCB_CPL.csv`](JLCPCB_CPL.csv) (same as `hardware/exports/adeptbt_cpl.csv`)  
-**Versioned upload set (must match Gerber ZIP digits):** `adeptbt-394-JLCPCB.zip` + [`adeptbt-394-JLCPCB_ASSEMBLY_BOM.csv`](adeptbt-394-JLCPCB_ASSEMBLY_BOM.csv) + [`adeptbt-394-JLCPCB_CPL.csv`](adeptbt-394-JLCPCB_CPL.csv) (also in [`adeptbt-394-BOM.zip`](adeptbt-394-BOM.zip))
+**Versioned upload set (must match Gerber ZIP digits):** `adeptbt-396-JLCPCB.zip` + [`adeptbt-396-JLCPCB_ASSEMBLY_BOM.csv`](adeptbt-396-JLCPCB_ASSEMBLY_BOM.csv) + [`adeptbt-396-JLCPCB_CPL.csv`](adeptbt-396-JLCPCB_CPL.csv) (also in [`adeptbt-396-BOM.zip`](adeptbt-396-BOM.zip))
 
 ### Coordinate frame (one only)
 
@@ -24,8 +24,8 @@ Prefer LCSC / JLCPCB assembly. **Verify live stock and LCSC codes before order.*
 
 ## Quote package
 
-1. `hardware/gerbers/adeptbt-394-JLCPCB.zip` (Gerbers + drill + versioned BOM/CPL).
-2. If JLCPCB asks for BOM/CPL separately: `adeptbt-394-JLCPCB_ASSEMBLY_BOM.csv` and `adeptbt-394-JLCPCB_CPL.csv` (same `387` as the Gerber ZIP). Do not mix with an older rev.
+1. `hardware/gerbers/adeptbt-396-JLCPCB.zip` (Gerbers + drill + versioned BOM/CPL).
+2. If JLCPCB asks for BOM/CPL separately: `adeptbt-396-JLCPCB_ASSEMBLY_BOM.csv` and `adeptbt-396-JLCPCB_CPL.csv` (same `396` as the Gerber ZIP). Do not mix with an older rev.
 3. Order: **Standard PCBA** + **X-ray** (Raytac + TMC2209 QFN).
 
 ## Locked LCSC (do not substitute without a decision)
