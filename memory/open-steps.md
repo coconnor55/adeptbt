@@ -1,7 +1,7 @@
 # Open steps
-- **Active line = A-dio (A1), branch `A-dio`:** Board **A** (`main` **3.96**) is **on hold**. If limit-switch 1×2 headers work, A-dio may ship instead of A. Owner: `board.md` / `memory/board-intent.md`.
-- **A-dio next:** PCB **3.101** / sch **0.21** — **J_AN1–4** placed south edge (AIN/+3V3/GND); legacy 1×7 bank removed. PCB is component SoT for this pass. AIN/Dn/SWD copper open after rip — Freeroute or hand next. Then pour / JLCPCB; mark **SHIP** when ordered.
-- **Board A package (parked):** `hardware/gerbers/adeptbt-396-JLCPCB.zip` remains the last A fab set. Do not order A unless hold lifted. **J_USB1** manual tick; **U1** shortfall. Owner: `docs/JLCPCB_BOM.md` / `memory/part-locks.md`.
+- **Active line = A1 (A-dio), branch `A-dio`:** Board **A** (`main` **3.96**) is **on hold**. Do **not** call A1 **B**. Owner: `board.md`.
+- **A1 next:** PCB **3.97** / silk `A1.397` / sch **0.21** — complete check done (non-GND unconnected 0, shorts 0). Package: `hardware/gerbers/A1/adeptbt-a1-397-JLCPCB.zip` (**pre-pour**). Next: pour GND before order; mark **SHIP** when ordered.
+- **Board A package (parked):** `hardware/gerbers/A/adeptbt-a-396-JLCPCB.zip`. Do not order A unless hold lifted. **J_USB1** manual tick; **U1** shortfall. Owner: `docs/JLCPCB_BOM.md`.
 
 - ~~Finish Freerouting leftovers (VM/CHG_STAT/D2/D3/SWD, track_width, ant keepout).~~ Done PCB **3.5**: leftover Freerouting pass + widen 0.2 mm + ant_keepout y≥50.5 + GND_F FULL; DRC unconnected **4** (GND_F pour islands only — no open pad nets); shorts/track_width/items_not_allowed **0**. Snapshot: `hardware/snapshots/freeroute-leftover-3.5.kicad_pcb`. Optional: stitch remaining F.Cu GND islands in pcbnew without crossing +5V.
 - Routing (path B): net classes PowerHV/PowerLV/Signal in `adeptbt.kicad_pro`. Stub auto-router `tools/route_priority.py` leaves clearance/shorts on this density — do **not** treat a full auto pass as fab-ready. Prefer Freerouting for leftovers. Snapshot: `hardware/snapshots/pre-route-2026-11-24.kicad_pcb`.

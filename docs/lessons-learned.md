@@ -302,3 +302,9 @@ TMC2209 current needs a real VREF (divider from `5VOUT`, or a trimpot) even when
 
 **Trigger:** User is placing/ripping connectors in pcbnew and says they are not working the schematic.
 **Action:** Treat `adeptbt.kicad_pcb` as the component source of truth. Sync or delete schematic symbols to match the PCB; do not ask the user to edit the sch for refdes/footprint adds or removes during that pass.
+
+## 2026-11-29 — AdeptBT packages are lettered A / A1 (never B for A1)
+
+**Trigger:** Package files named `adeptbt-NNN-…` with no board letter, or calling the A-dio line **B**.
+**Action:** Historical A packages live under `hardware/gerbers/A/` and `docs/A/` as `adeptbt-a-<NNN>-…`. Active A1 packages under `…/A1/` as `adeptbt-a1-<NNN>-…`. A1 PCB revs continue after A’s 3.96 (3.97…). Silk is `AdeptBT A1.<NNN>`. Do not use letter **B** for AdeptBT until that future board is started.
+
