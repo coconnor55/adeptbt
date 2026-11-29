@@ -2,6 +2,8 @@
 
 2026-11-22. AdeptBT is a credit-card nRF52840 control board (Raytac MDBT50Q-1MV2), dual TMC2209, dual low-side outs, USB-C + LiPo + VIN. Spec lives in `docs/DESIGN.md` / `docs/NETLIST.md`.
 
+**Ship line (2026-11-29):** Board **A** (`main` **3.96**) is **on hold**. Active work is **A-dio** (A1) on branch `A-dio`: four 1×2 Dn+GND digital headers for limit-switch plug-ins. If that layout works, **A-dio may ship instead of A**. Owner: `board.md`.
+
 **First commercial use:** [film-scanner-120](https://github.com/coconnor55/film-scanner-120) (or local `Documents/GitHub/film-scanner-120`). That product runs **two steppers + board from one 12 V wall wart**. Motor VM and logic share VIN via jumpers/buck — not a separate Xiao + breakout stack.
 
 Battery + MCP73871 + JST stay on the PCB even when unused: BOM delta is negligible; leave those parts **DNP** on scanner SKUs if desired. Same board serves portable / LiPo builds later.

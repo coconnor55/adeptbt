@@ -49,7 +49,7 @@ Prefer LCSC / JLCPCB assembly. **Verify live stock and LCSC codes before order.*
 | JP_VM1, JP_VM2 | XFCN PZ254V-11-02P | **C492401** | Extended wave; 1×2 male 2.54 mm |
 | JP_V+1 | BOOMELE 2.54-1*3P | **C49257** | Extended wave; 1×3 male |
 | J_SWD1 | Hanbo HB-PH3-25415PB2GOP | **C6332198** | Extended wave; 1×5 male |
-| J_DG1 | BOOMELE 2.54-1x6P | **C37208** | Extended wave; 1×6 male — not an isolator |
+| J_DG1–4 | XFCN PZ254V-11-02P | **C492401** | Extended wave; four 1×2 Dn+GND (A-dio) — same as JP_VM |
 | J_AN1 | Hanbo HB-PH3-25417PB2GOP | **C6332200** | Extended wave; 1×7 male |
 | SHUNT1–3 (for JP_V+1 / JP_VM1 / JP_VM2) | BOOMELE 2.54 capped | **C100114** ×3 | Loose 2-pin jumpers; unique BOM refs — do not reuse header designators; not in CPL |
 | C1… (100n 0402) | CL05B104KO5NNNC | **C1525** | Basic — not 01005 |

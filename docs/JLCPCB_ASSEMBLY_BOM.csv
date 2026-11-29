@@ -35,6 +35,6 @@ PinHeader 1x03,JP_V+1,PinHeader_1x03_P2.54mm_Vertical,C49257,1,V+,2.54-1*3P,THT,
 PinHeader 1x02,"JP_VM1,JP_VM2",PinHeader_1x02_P2.54mm_Vertical,C492401,2,VM,PZ254V-11-02P,THT,Extended wave; XFCN 1x2 male
 PinHeader 1x07,J_AN1,PinHeader_1x07_P2.54mm_Vertical,C6332200,1,ANALOG,HB-PH3-25417PB2GOP,THT,Extended wave; Hanbo 1x7 male
 DC-005C-20A,J_DC1,DC-IN-TH_DC-005C-20A,C84007,1,DC-005C-20A,DC-005C-20A,THT,Extended wave; Footprint=EasyEDA package title
-PinHeader 1x06,J_DG1,PinHeader_1x06_P2.54mm_Vertical,C37208,1,DIGITAL,2.54-1x6P,THT,Extended wave; BOOMELE 1x6 male — NOT an isolator
+PinHeader 1x02,"J_DG1,J_DG2,J_DG3,J_DG4",PinHeader_1x02_P2.54mm_Vertical,C492401,4,D0-D3,PZ254V-11-02P,THT,Extended wave; each Dn+GND — not isolator
 PinHeader 1x05,J_SWD1,PinHeader_1x05_P2.54mm_Vertical,C6332198,1,SWD,HB-PH3-25415PB2GOP,THT,Extended wave; Hanbo 1x5 male
 Jumper shunt 2.54 1x2,"SHUNT1,SHUNT2,SHUNT3",,C100114,3,SHUNT,2.54 capped,Accessory,Loose 2-pin shunts ×3 for JP_V+1 / JP_VM1 / JP_VM2; not in CPL; hand-fit after headers

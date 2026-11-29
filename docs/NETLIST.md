@@ -46,10 +46,11 @@ MP GND (switch, tied to sleeve)
 6 +5V (sensor supply only; not a divider rail)  
 7 GND  
 
-### J_DG (1×06)
-1–4 D0–D3 GPIO  
-5 +3V3  
-6 GND  
+### J_DG1–4 (four 1×02) — Board A-dio
+Each header: pin1 = Dn, pin2 = GND (limit-switch / open-drain load).  
+J_DG1=D0, J_DG2=D1, J_DG3=D2, J_DG4=D3. No +3V3 on these (use J_AN / JP_V+).  
+
+Board A (`main`) still documents the old single J_DG 1×06 (D0–D3, +3V3, GND) until that branch changes.
 
 ### J_SWD (1×05)
 SWDIO, SWCLK, GND, +3V3, RESET  

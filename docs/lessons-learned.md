@@ -292,3 +292,8 @@ TMC2209 current needs a real VREF (divider from `5VOUT`, or a trimpot) even when
 
 **Trigger:** PCB numeric rev bumps (title_block / back silk).
 **Action:** Also update front lower-right `A/x.y.z` (`F.SilkS` gr_text) to the same digits. Keep title_block, back `AdeptBT A rev x.y.z`, and front `A/x.y.z` in lockstep.
+
+## 2026-11-29 — South-edge silk: shorten SWD; hide crowded DG refs
+
+**Trigger:** Four 1×2 J_DG headers crowd the south edge next to J_SWD.
+**Action:** Prefer short pin silk (`DIO`/`CLK` not `SWDIO`/`SWCLK`). Hide `J_DG2`–`J_DG4` reference silk if needed; keep `J_DG1` (or one visible ref) so the bank is identifiable. Do not invent long labels in that strip.

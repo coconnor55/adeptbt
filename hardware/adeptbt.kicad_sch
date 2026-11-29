@@ -7,7 +7,7 @@
 	(title_block
 		(title "AdeptBT")
 		(date "2026-11-25")
-		(rev "0.18")
+		(rev "0.19")
 		(company "coconnor55")
 		(comment 1 "JLCPCB: Raytac C5118826, TMC C2150710, WJ124 C69810, MCP73871 C5121473, AP63205 C2071056")
 		(comment 2 "Power path + sense Rs; CC Rd; stackup docs/STACKUP.md")
@@ -12519,32 +12519,32 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x06")
-		(at 480 205 0)
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 480 198 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7eea5c11-382e-4ed8-a7e4-16a8fde58a57")
+		(uuid "f06f6479-dd38-433a-83ef-bbf7efed83e3")
 		(property "Reference" "J_DG1"
-			(at 480 199.92 0)
+			(at 480 192.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "DIGITAL"
-			(at 480 210.08 0)
+		(property "Value" "D0"
+			(at 480 203.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "AdeptBT:PinHeader_1x06_P2.54mm_Vertical"
-			(at 480 205 0)
+		(property "Footprint" "AdeptBT:PinHeader_1x02_P2.54mm_Vertical"
+			(at 480 198 0)
 			(hide yes)
 			(effects
 				(font
@@ -12553,7 +12553,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 480 205 0)
+			(at 480 198 0)
 			(hide yes)
 			(effects
 				(font
@@ -12561,8 +12561,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 480 205 0)
+		(property "Description" "Dn pin1 + GND pin2"
+			(at 480 198 0)
 			(hide yes)
 			(effects
 				(font
@@ -12571,27 +12571,216 @@
 			)
 		)
 		(pin "1"
-			(uuid "7aa75058-cba9-4eec-8f54-30828ffc263b")
+			(uuid "e6957112-cbd0-4a17-90cc-b66700680e9e")
 		)
 		(pin "2"
-			(uuid "4eb6cd72-3b5f-4455-b021-2038b49c7064")
-		)
-		(pin "3"
-			(uuid "7038092f-f4c1-4b8d-846d-509393b300c4")
-		)
-		(pin "4"
-			(uuid "5f9d2455-4ff9-436e-b234-7d8c4208bb27")
-		)
-		(pin "5"
-			(uuid "ad9cc55d-498f-4d8c-b9d9-0282f6cd067a")
-		)
-		(pin "6"
-			(uuid "598d57da-0141-44b5-a27d-b1a1d670829e")
+			(uuid "e3d89cff-5c82-4949-bfe1-a3e2f96ed6b9")
 		)
 		(instances
 			(project "adeptbt"
 				(path "/46fc2e97-3959-4095-a2dc-23d7ed974c68"
 					(reference "J_DG1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 480 208 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "55bd94fd-e303-4e8f-9b64-e7e60c5a417b")
+		(property "Reference" "J_DG2"
+			(at 480 202.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D1"
+			(at 480 213.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "AdeptBT:PinHeader_1x02_P2.54mm_Vertical"
+			(at 480 208 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 480 208 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dn pin1 + GND pin2"
+			(at 480 208 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5179b4b9-857a-4b3e-8912-990ee63113ef")
+		)
+		(pin "2"
+			(uuid "892f0ea6-e2b5-492e-a015-178c70ab8c64")
+		)
+		(instances
+			(project "adeptbt"
+				(path "/46fc2e97-3959-4095-a2dc-23d7ed974c68"
+					(reference "J_DG2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 480 218 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8186b2e1-68f6-4724-b2b9-e456e991d44d")
+		(property "Reference" "J_DG3"
+			(at 480 212.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D2"
+			(at 480 223.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "AdeptBT:PinHeader_1x02_P2.54mm_Vertical"
+			(at 480 218 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 480 218 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dn pin1 + GND pin2"
+			(at 480 218 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f3dfe727-8cf1-4fb7-857f-5119fd866c86")
+		)
+		(pin "2"
+			(uuid "7d0cd56b-1bdb-478a-a4b3-1f2077051050")
+		)
+		(instances
+			(project "adeptbt"
+				(path "/46fc2e97-3959-4095-a2dc-23d7ed974c68"
+					(reference "J_DG3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 480 228 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "33ee2e7d-2878-42b7-933e-f9569dbab1a7")
+		(property "Reference" "J_DG4"
+			(at 480 222.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D3"
+			(at 480 233.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "AdeptBT:PinHeader_1x02_P2.54mm_Vertical"
+			(at 480 228 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 480 228 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dn pin1 + GND pin2"
+			(at 480 228 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c9b6bb11-3e24-412f-abd6-f6584afc51ff")
+		)
+		(pin "2"
+			(uuid "4520c425-9496-4966-be77-75a1ce617f23")
+		)
+		(instances
+			(project "adeptbt"
+				(path "/46fc2e97-3959-4095-a2dc-23d7ed974c68"
+					(reference "J_DG4")
 					(unit 1)
 				)
 			)
@@ -18825,132 +19014,6 @@
 			)
 		)
 	)
-	(global_label "D0"
-		(shape input)
-		(at 474.92 199.92 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1fb161a5-5951-430e-8a76-7947b3ae2363")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 474.92 199.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "D1"
-		(shape input)
-		(at 474.92 202.46 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "d49c2742-2a44-4110-a5ca-84bc28b296d3")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 474.92 202.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "D2"
-		(shape input)
-		(at 474.92 205 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "17b97c81-112b-49ed-b634-33237f617804")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 474.92 205 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "D3"
-		(shape input)
-		(at 474.92 207.54 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b151bee4-4a1b-44c8-a148-ae0c2fa141f5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 474.92 207.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "+3V3"
-		(shape input)
-		(at 474.92 210.08 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "89c6703c-96e5-4294-8126-1156746722e1")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 474.92 210.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 474.92 212.62 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b18d65be-b6b2-4589-ac23-491bda772aeb")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 474.92 212.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "GND"
 		(shape input)
 		(at 25 395 0)
@@ -19175,6 +19238,175 @@
 		)
 		(uuid "c0e80d39-e6c3-4722-9869-a69f5b56e252")
 	)
+	(global_label "D0"
+		(shape input)
+		(at 474.92 198.0 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "35c392d7-09a3-4741-a34a-85a9ebe881f4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 474.92 198.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 474.92 200.54 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "47ec6ea1-5a06-42b8-9045-8289c7a68422")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 474.92 200.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "D1"
+		(shape input)
+		(at 474.92 208.0 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7981dad7-c130-40cb-9e34-72983f482b54")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 474.92 208.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 474.92 210.54 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c2829069-ae68-4a86-af28-0347ea89327a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 474.92 210.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "D2"
+		(shape input)
+		(at 474.92 218.0 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "152d03ba-e22b-4cb2-b9bd-ae37e23eeb07")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 474.92 218.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 474.92 220.54 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fb34e71c-f47a-49b8-a8dc-12d7529a41bb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 474.92 220.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "D3"
+		(shape input)
+		(at 474.92 228.0 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8ce95b47-5f6b-473f-a5e5-2caabbbdcbf5")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 474.92 228.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 474.92 230.54 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "11bbd71a-d118-4f0d-bf2e-9923d08db2fb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 474.92 230.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+
 	(sheet_instances
 		(path "/"
 			(page "1")
