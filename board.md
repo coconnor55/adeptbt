@@ -5,7 +5,7 @@ Owner for **board letter** releases (**A**, **A1**, …). Do **not** use **B** f
 | Board | Role | PCB rev | Git | JLCPCB package |
 | --- | --- | --- | --- | --- |
 | **A** | Base credit-card multipurpose controller — **on hold** | **3.96** | branch `main`, tag `A` | [`hardware/gerbers/A/adeptbt-a-396-JLCPCB.zip`](hardware/gerbers/A/adeptbt-a-396-JLCPCB.zip) |
-| **A1** (A-dio) | Limit-switch-friendly digital + analog plugs — **active**; may ship instead of A | **3.97** (pre-pour) | branch `A-dio` | [`hardware/gerbers/A1/adeptbt-a1-397-JLCPCB.zip`](hardware/gerbers/A1/adeptbt-a1-397-JLCPCB.zip) |
+| **A1** (A-dio) | Limit-switch-friendly digital + analog plugs — **active**; may ship instead of A | **3.98 SHIP** | branch `A-dio`, tag `A1` | [`hardware/gerbers/A1/adeptbt-a1-398-JLCPCB.zip`](hardware/gerbers/A1/adeptbt-a1-398-JLCPCB.zip) |
 
 ## Board A (on hold)
 
@@ -30,7 +30,7 @@ A1 PCB revs **continue after A’s 3.96** (3.97, 3.98, …). Silk uses `AdeptBT 
 - Working tree: stay on branch `A-dio` (current folder)
 - Starts from `hardware/snapshots/pre-pour-3.80.kicad_pcb`; poured A snap: `hardware/snapshots/poured-3.96-before-A-dio.kicad_pcb`
 - Packages: `hardware/gerbers/A1/adeptbt-a1-<NNN>-…` / `docs/A1/`
-- Next: pour GND if ordering; mark **SHIP** on the ordered rev
+- Poured GND at **3.98**. Mark **SHIP** on the ordered rev.
 
 ## How to add a board letter
 

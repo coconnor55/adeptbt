@@ -1,6 +1,6 @@
 # Open steps
 - **Active line = A1 (A-dio), branch `A-dio`:** Board **A** (`main` **3.96**) is **on hold**. Do **not** call A1 **B**. Owner: `board.md`.
-- **A1 next:** PCB **3.97** / silk `A1.397` / sch **0.21** — complete check done (non-GND unconnected 0, shorts 0). Package: `hardware/gerbers/A1/adeptbt-a1-397-JLCPCB.zip` (**pre-pour**). Next: pour GND before order; mark **SHIP** when ordered.
+- **A1 freeze:** PCB **3.98 SHIP** / silk `A1.398` / tag `A1` — GND poured; silk clean; package `hardware/gerbers/A1/adeptbt-a1-398-JLCPCB.zip`.
 - **Board A package (parked):** `hardware/gerbers/A/adeptbt-a-396-JLCPCB.zip`. Do not order A unless hold lifted. **J_USB1** manual tick; **U1** shortfall. Owner: `docs/JLCPCB_BOM.md`.
 
 - ~~Finish Freerouting leftovers (VM/CHG_STAT/D2/D3/SWD, track_width, ant keepout).~~ Done PCB **3.5**: leftover Freerouting pass + widen 0.2 mm + ant_keepout y≥50.5 + GND_F FULL; DRC unconnected **4** (GND_F pour islands only — no open pad nets); shorts/track_width/items_not_allowed **0**. Snapshot: `hardware/snapshots/freeroute-leftover-3.5.kicad_pcb`. Optional: stitch remaining F.Cu GND islands in pcbnew without crossing +5V.

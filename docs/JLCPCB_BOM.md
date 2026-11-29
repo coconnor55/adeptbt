@@ -1,10 +1,10 @@
 # AdeptBT — JLCPCB assembly BOM
 
-Owner for PCBA quotes. Generated from schematic `hardware/adeptbt.kicad_sch` / PCB **3.97** (A1).
+Owner for PCBA quotes. Generated from schematic `hardware/adeptbt.kicad_sch` / PCB **3.98** (A1).
 
 **Upload file:** [`JLCPCB_ASSEMBLY_BOM.csv`](JLCPCB_ASSEMBLY_BOM.csv) (working owner)  
 **CPL (positions):** [`JLCPCB_CPL.csv`](JLCPCB_CPL.csv) (same as `hardware/exports/adeptbt_cpl.csv`)  
-**Versioned upload set (must match Gerber ZIP digits):** `hardware/gerbers/A1/adeptbt-a1-397-JLCPCB.zip` + [`docs/A1/adeptbt-a1-397-JLCPCB_ASSEMBLY_BOM.csv`](A1/adeptbt-a1-397-JLCPCB_ASSEMBLY_BOM.csv) + [`docs/A1/adeptbt-a1-397-JLCPCB_CPL.csv`](A1/adeptbt-a1-397-JLCPCB_CPL.csv) (also in [`docs/A1/adeptbt-a1-397-BOM.zip`](A1/adeptbt-a1-397-BOM.zip)). Board **A** packages live under `hardware/gerbers/A/` / `docs/A/` as `adeptbt-a-<NNN>-…`.
+**Versioned upload set (must match Gerber ZIP digits):** `hardware/gerbers/A1/adeptbt-a1-398-JLCPCB.zip` + [`docs/A1/adeptbt-a1-398-JLCPCB_ASSEMBLY_BOM.csv`](A1/adeptbt-a1-398-JLCPCB_ASSEMBLY_BOM.csv) + [`docs/A1/adeptbt-a1-398-JLCPCB_CPL.csv`](A1/adeptbt-a1-398-JLCPCB_CPL.csv) (also in [`docs/A1/adeptbt-a1-398-BOM.zip`](A1/adeptbt-a1-398-BOM.zip)). Board **A** packages live under `hardware/gerbers/A/` / `docs/A/` as `adeptbt-a-<NNN>-…`.
 
 ### Coordinate frame (one only)
 
@@ -24,8 +24,8 @@ Prefer LCSC / JLCPCB assembly. **Verify live stock and LCSC codes before order.*
 
 ## Quote package
 
-1. `hardware/gerbers/A1/adeptbt-a1-397-JLCPCB.zip` (Gerbers + drill + versioned BOM/CPL).
-2. If JLCPCB asks for BOM/CPL separately: `docs/A1/adeptbt-a1-397-JLCPCB_ASSEMBLY_BOM.csv` and `docs/A1/adeptbt-a1-397-JLCPCB_CPL.csv` (same `397` as the Gerber ZIP). Do not mix with an older rev or with board **A** `adeptbt-a-396-…` files.
+1. `hardware/gerbers/A1/adeptbt-a1-398-JLCPCB.zip` (Gerbers + drill + versioned BOM/CPL).
+2. If JLCPCB asks for BOM/CPL separately: `docs/A1/adeptbt-a1-398-JLCPCB_ASSEMBLY_BOM.csv` and `docs/A1/adeptbt-a1-398-JLCPCB_CPL.csv` (same `398` as the Gerber ZIP). Do not mix with an older rev or with board **A** `adeptbt-a-396-…` files.
 3. Order: **Standard PCBA** + **X-ray** (Raytac + TMC2209 QFN).
 
 ## Locked LCSC (do not substitute without a decision)
