@@ -1,6 +1,6 @@
 # Open steps
 - **Active line = A-dio (A1), branch `A-dio`:** Board **A** (`main` **3.96**) is **on hold**. If limit-switch 1×2 headers work, A-dio may ship instead of A. Owner: `board.md` / `memory/board-intent.md`.
-- **A-dio next:** PCB **3.100** — signal Freeroute after J_DG 1×2s (ripped displaced **AIN1**; D0–D3 / SWD / nRESET / AIN* pad-connected). Pre-pour. Hand leftovers: power/coils + **STEP1_STEP**; then pour GND / DRC; JLCPCB package; mark **SHIP** when ordered. Snap: `pre-signal-freeroute-A-dio-3.99.kicad_pcb`. SES: `hardware/exports/adeptbt_A-dio_signals.ses`.
+- **A-dio next:** PCB **3.101** / sch **0.21** — **J_AN1–4** placed south edge (AIN/+3V3/GND); legacy 1×7 bank removed. PCB is component SoT for this pass. AIN/Dn/SWD copper open after rip — Freeroute or hand next. Then pour / JLCPCB; mark **SHIP** when ordered.
 - **Board A package (parked):** `hardware/gerbers/adeptbt-396-JLCPCB.zip` remains the last A fab set. Do not order A unless hold lifted. **J_USB1** manual tick; **U1** shortfall. Owner: `docs/JLCPCB_BOM.md` / `memory/part-locks.md`.
 
 - ~~Finish Freerouting leftovers (VM/CHG_STAT/D2/D3/SWD, track_width, ant keepout).~~ Done PCB **3.5**: leftover Freerouting pass + widen 0.2 mm + ant_keepout y≥50.5 + GND_F FULL; DRC unconnected **4** (GND_F pour islands only — no open pad nets); shorts/track_width/items_not_allowed **0**. Snapshot: `hardware/snapshots/freeroute-leftover-3.5.kicad_pcb`. Optional: stitch remaining F.Cu GND islands in pcbnew without crossing +5V.

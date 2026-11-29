@@ -297,3 +297,8 @@ TMC2209 current needs a real VREF (divider from `5VOUT`, or a trimpot) even when
 
 **Trigger:** Four 1×2 J_DG headers crowd the south edge next to J_SWD.
 **Action:** Prefer short pin silk (`DIO`/`CLK` not `SWDIO`/`SWCLK`). Hide `J_DG2`–`J_DG4` reference silk if needed; keep `J_DG1` (or one visible ref) so the bank is identifiable. Do not invent long labels in that strip.
+
+## 2026-11-29 — A-dio header rearrange: PCB owns components
+
+**Trigger:** User is placing/ripping connectors in pcbnew and says they are not working the schematic.
+**Action:** Treat `adeptbt.kicad_pcb` as the component source of truth. Sync or delete schematic symbols to match the PCB; do not ask the user to edit the sch for refdes/footprint adds or removes during that pass.

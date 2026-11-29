@@ -11,7 +11,7 @@ Credit-card board. Complete this in KiCad schematic next.
 | GND | system | everywhere |
 | USB_5V | J_USB VBUS | OR into 5V rail / charger path |
 | +5V | Buck out (+ USB OR) | Charger in; J_AN 5V (sensor supply); TMC VCC_IO option |
-| +3V3 | LDO from bat/sys | U1; logic; J_AN/J_DG 3V3; JP_V+; LEDs |
+| +3V3 | LDO from bat/sys | U1; logic; J_AN1–4 pin2; JP_V+; LEDs |
 | VBAT | J_BAT+ | Charger out; LDO in (power path) |
 | V+ | jumper 3V3 / VIN | J_PWR.3, J_PWR.5 |
 | VM1 | jumper VIN/ext | J_STEP1.5 → U2 VS |
@@ -40,17 +40,16 @@ Credit-card board. Complete this in KiCad schematic next.
 2 GND (sleeve)  
 MP GND (switch, tied to sleeve)  
 
-### J_AN (1×07)
-1–4 AIN0–AIN3 (3.3 V range, direct to MCU — external divider if needed)  
-5 +3V3  
-6 +5V (sensor supply only; not a divider rail)  
-7 GND  
+### J_AN1–4 (four 1×03) — Board A-dio
+Each header: pin1 = AINn, pin2 = +3V3, pin3 = GND (3-wire 3.3 V sensor plug).  
+J_AN1=AIN0, J_AN2=AIN1, J_AN3=AIN2, J_AN4=AIN3. AIN is 3.3 V range direct to MCU — external divider if needed.  
+No +5V on these plugs (use `JP_V+`). PCB is the component owner while A-dio placement is in progress.
 
 ### J_DG1–4 (four 1×02) — Board A-dio
 Each header: pin1 = Dn, pin2 = GND (limit-switch / open-drain load).  
-J_DG1=D0, J_DG2=D1, J_DG3=D2, J_DG4=D3. No +3V3 on these (use J_AN / JP_V+).  
+J_DG1=D0, J_DG2=D1, J_DG3=D2, J_DG4=D3. No +3V3 on these (use J_AN1–4 / JP_V+).  
 
-Board A (`main`) still documents the old single J_DG 1×06 (D0–D3, +3V3, GND) until that branch changes.
+Board A (`main`) still documents the old single J_DG 1×06 (D0–D3, +3V3, GND) and single J_AN 1×07 until that branch changes.
 
 ### J_SWD (1×05)
 SWDIO, SWCLK, GND, +3V3, RESET  

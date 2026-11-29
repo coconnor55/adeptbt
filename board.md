@@ -5,7 +5,7 @@ Owner for **board letter** releases (A, B, …). PCB fab rev (`x.y.z` in `hardwa
 | Board | Role | PCB rev | Git | JLCPCB package |
 | --- | --- | --- | --- | --- |
 | **A** | Base credit-card multipurpose controller — **on hold** | **3.96** | branch `main`, tag `A` | [`hardware/gerbers/adeptbt-396-JLCPCB.zip`](hardware/gerbers/adeptbt-396-JLCPCB.zip) |
-| **A-dio** (A1) | Limit-switch-friendly digital headers — **active**; may ship instead of A | **3.100** (pre-pour; signal FR after J_DG) | branch `A-dio` | (none yet) |
+| **A-dio** (A1) | Limit-switch-friendly digital + analog plugs — **active**; may ship instead of A | **3.101** (pre-pour; J_AN1–4 1×3 on south edge) | branch `A-dio` | (none yet) |
 
 ## Board A (on hold)
 
@@ -26,7 +26,7 @@ Same form factor as A. Goal: digital I/O as **four 1×2** headers (Dn + GND) so 
 
 - Working tree: stay on branch `A-dio` (current folder)
 - Starts from `hardware/snapshots/pre-pour-3.80.kicad_pcb`; poured A snap: `hardware/snapshots/poured-3.96-before-A-dio.kicad_pcb`
-- Next: hand leftovers (power/coils + `STEP1_STEP`), pour GND, DRC clean, then JLCPCB package; mark **SHIP** on the rev that is ordered
+- Next: Freeroute / hand-route AIN + south-edge signals; pour GND; JLCPCB package; mark **SHIP** on the ordered rev
 
 ## How to add a board letter
 
