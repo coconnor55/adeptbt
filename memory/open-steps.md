@@ -1,5 +1,5 @@
 # Open steps
-- **Branch A-dio (next):** Restore `hardware/snapshots/pre-pour-3.80.kicad_pcb` and rearrange headers so **J_DG1** is limit-switch plug-in friendly. Main stays at poured **3.96**.
+- **Branch A-dio (active):** Restored `pre-pour-3.80` as PCB **3.97** (snap of poured 3.96 kept). Rearrange headers so **J_DG1** is limit-switch plug-in friendly. Main remains poured **3.96** / `adeptbt-396-JLCPCB.zip`.
 - **JLCPCB PCBA / board (2026-11-29):** PCB **3.96** package **`hardware/gerbers/adeptbt-396-JLCPCB.zip`** (+ versioned BOM/CPL). Silk: designator moves + back `AdeptBT A rev 3.96`. Mark **SHIP** in `board.md` when ordered. **J_USB1** remains a manual tick (High difficulty). CPL owner: `docs/jlcpcb_cpl_corrections.csv` + `tools/gen_jlcpcb_cpl.py`. **U1** shortfall. Shunts not in CPL. Owner: `docs/JLCPCB_BOM.md` / `memory/part-locks.md`.
 
 - ~~Finish Freerouting leftovers (VM/CHG_STAT/D2/D3/SWD, track_width, ant keepout).~~ Done PCB **3.5**: leftover Freerouting pass + widen 0.2 mm + ant_keepout y≥50.5 + GND_F FULL; DRC unconnected **4** (GND_F pour islands only — no open pad nets); shorts/track_width/items_not_allowed **0**. Snapshot: `hardware/snapshots/freeroute-leftover-3.5.kicad_pcb`. Optional: stitch remaining F.Cu GND islands in pcbnew without crossing +5V.

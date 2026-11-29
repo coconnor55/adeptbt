@@ -4,7 +4,7 @@ Owner for **board letter** releases (A, B, …). PCB fab rev (`x.y.z` in `hardwa
 
 | Board | Role | PCB rev | Git tag | JLCPCB package |
 | --- | --- | --- | --- | --- |
-| **A** | Base credit-card multipurpose controller | **3.96** | `A` | [`hardware/gerbers/adeptbt-396-JLCPCB.zip`](hardware/gerbers/adeptbt-396-JLCPCB.zip) |
+| **A** | Base credit-card multipurpose controller | **3.96** (main) / **3.97** pre-pour on `A-dio` | `A` | [`hardware/gerbers/adeptbt-396-JLCPCB.zip`](hardware/gerbers/adeptbt-396-JLCPCB.zip) |
 
 ## Board A
 
