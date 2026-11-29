@@ -14,6 +14,6 @@ Credit-card sized nRF52840 control board (Raytac MDBT50Q-1MV2).
 
 KiCad project: [`hardware/`](hardware/) — schematic, PCB placement, silkscreen (rev 2.0).
 
-See [`docs/DESIGN.md`](docs/DESIGN.md), [`docs/STACKUP.md`](docs/STACKUP.md), [`docs/DECOUPLING.md`](docs/DECOUPLING.md), [`docs/JLCPCB_BOM.md`](docs/JLCPCB_BOM.md), [`hardware/README.md`](hardware/README.md). Repo decisions and open work: [`memory/`](memory/).
+Board letter releases: [`board.md`](board.md) (Board **A** = PCB **3.94**). Spec: [`docs/DESIGN.md`](docs/DESIGN.md), [`docs/STACKUP.md`](docs/STACKUP.md), [`docs/DECOUPLING.md`](docs/DECOUPLING.md), [`docs/JLCPCB_BOM.md`](docs/JLCPCB_BOM.md), [`hardware/README.md`](hardware/README.md). Repo decisions and open work: [`memory/`](memory/).
 
 Open `hardware/adeptbt.kicad_pro` in KiCad 10 to finish power discretes, routing, and Gerbers.
