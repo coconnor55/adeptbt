@@ -1,6 +1,7 @@
 # Open steps
 - **Active line = A1 (A-dio), branch `A-dio`:** Board **A** (`main` **3.96**) is **on hold**. Do **not** call A1 **B**. Owner: `board.md`.
-- **A1 freeze:** PCB **3.98 SHIP** / silk `A1.398` / tag `A1` — GND poured; silk clean; package `hardware/gerbers/A1/adeptbt-a1-398-JLCPCB.zip`.
+- **A1 pre-pour checkpoint (2026-12-20):** Unpoured DFM copper is `hardware/adeptbt.kicad_pcb` and `hardware/snapshots/pre-pour-A1-398.kicad_pcb` (fill 0, silk `A1.399`, title still `3.98`). Restore later from that snapshot or from this commit. Last ordered remains **3.98 SHIP**. Reload pcbnew from disk before any save.
+- ~~Schematic pin-name cleanup + U2 crowding.~~ Done sch **0.24**: outboard labels/`justify`; R/C stubs; TMC satellites ±25 mm from U2/U3. **Reload sch from disk** if eeschema had 0.21 in memory.
 - **Board A package (parked):** `hardware/gerbers/A/adeptbt-a-396-JLCPCB.zip`. Do not order A unless hold lifted. **J_USB1** manual tick; **U1** shortfall. Owner: `docs/JLCPCB_BOM.md`.
 
 - ~~Finish Freerouting leftovers (VM/CHG_STAT/D2/D3/SWD, track_width, ant keepout).~~ Done PCB **3.5**: leftover Freerouting pass + widen 0.2 mm + ant_keepout y≥50.5 + GND_F FULL; DRC unconnected **4** (GND_F pour islands only — no open pad nets); shorts/track_width/items_not_allowed **0**. Snapshot: `hardware/snapshots/freeroute-leftover-3.5.kicad_pcb`. Optional: stitch remaining F.Cu GND islands in pcbnew without crossing +5V.

@@ -2,7 +2,9 @@
 
 2026-11-22. AdeptBT is a credit-card nRF52840 control board (Raytac MDBT50Q-1MV2), dual TMC2209, dual low-side outs, USB-C + LiPo + VIN. Spec lives in `docs/DESIGN.md` / `docs/NETLIST.md`.
 
-**Ship line (2026-11-29):** Board **A** (`main` **3.96**) is **on hold**. Active work is **A1** (A-dio) on branch `A-dio` at PCB **3.98** / silk `A1.398` (GND poured) — four 1×2 Dn+GND and four 1×3 AINn+3V3+GND. A1 revs continue after 3.96; do **not** call this board **B**. Packages: `hardware/gerbers/A/adeptbt-a-…` and `hardware/gerbers/A1/adeptbt-a1-…`. Owner: `board.md`.
+**Ship line (2026-11-29):** Board **A** (`main` **3.96**) is **on hold**. Active work is **A1** (A-dio) on branch `A-dio`. Last ordered package remains **3.98 SHIP**. A1 revs continue after 3.96; do **not** call this board **B**. Packages: `hardware/gerbers/A/adeptbt-a-…` and `hardware/gerbers/A1/adeptbt-a1-…`. Owner: `board.md`.
+
+**DFM reroute (2026-12-20):** Unpoured DFM copper checkpoint: silk `A1.399` / `AdeptBT A1.399`, title_block still `3.98`, fill 0. Restore from `hardware/snapshots/pre-pour-A1-398.kicad_pcb`. USB NPTH-to-pad 0.194 mm is the GCT library land; do not change that footprint. Isolated power traces to a capacitor do not need full class width and are omitted from neck length. Power traces to a chip pin must have a neck, because the pad is narrower than the class width. Reload pcbnew from disk before any save.
 
 **First commercial use:** [film-scanner-120](https://github.com/coconnor55/film-scanner-120) (or local `Documents/GitHub/film-scanner-120`). That product runs **two steppers + board from one 12 V wall wart**. Motor VM and logic share VIN via jumpers/buck — not a separate Xiao + breakout stack.
 
