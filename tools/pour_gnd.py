@@ -113,19 +113,6 @@ def assign_gnd_pads(board, gnd) -> int:
     return n
 
 
-def clear_gnd_zones(board):
-    import pcbnew
-
-    doomed = []
-    for z in board.Zones():
-        if z.GetNetname() == "GND" or (
-            z.GetIsRuleArea() and "ant" in (z.GetZoneName() or "").lower()
-        ):
-            doomed.append(z)
-    for z in doomed:
-        board.Remove(z)
-
-
 def add_rect_zone(board, gnd, layer, name: str, x0, y0, x1, y1, thermal: bool):
     import pcbnew
 
@@ -280,7 +267,14 @@ def main() -> int:
     board = pcbnew.LoadBoard(str(PCB))
     gnd = ensure_gnd(board)
     assigned = assign_gnd_pads(board, gnd)
-    clear_gnd_zones(board)
+    # KiCad 10 Python: BOARD.Remove of the last zone unwraps later SWIG
+    # returns (ZONE.Outline, LSET). Add replacements first, then drop the old.
+    doomed = []
+    for z in board.Zones():
+        if z.GetNetname() == "GND" or (
+            z.GetIsRuleArea() and "ant" in (z.GetZoneName() or "").lower()
+        ):
+            doomed.append(z)
 
     # F: FULL (fewer islands / starved thermals). B: thermal. Inners: solid.
     margin = 0.25
@@ -291,6 +285,13 @@ def main() -> int:
     add_rect_zone(board, gnd, pcbnew.In1_Cu, "GND_In1", x0, y0, x1, y1, False)
     add_rect_zone(board, gnd, pcbnew.In2_Cu, "GND_In2", x0, y0, x1, y1, False)
     add_ant_keepout(board)
+    for z in doomed:
+        board.Remove(z)
+
+    # Reload so ZONE_FILLER sees a normal board after Remove.
+    pcbnew.SaveBoard(str(PCB), board)
+    board = pcbnew.LoadBoard(str(PCB))
+    gnd = ensure_gnd(board)
 
     vias = add_stitch_vias(board, gnd)
 
