@@ -6,7 +6,7 @@
 
 **DFM reroute (2026-12-20):** A1.399 landing poured GND after the DFM copper edits. Title_block `3.99`, front silk `A1.399`, back silk `AdeptBT A1.399`. Package: `hardware/gerbers/A1/adeptbt-a1-399-JLCPCB.zip`. Do not mark SHIP until ordered. USB NPTH-to-pad 0.194 mm is the GCT library land; do not change that footprint. Isolated power traces to a capacitor do not need full class width and are omitted from neck length. Power traces to a chip pin must have a neck, because the pad is narrower than the class width. J_DC1 GND pads are PTH on all copper layers, so their pad vias are redundant after pour. USB A1/A12/B1/B12 GND pads are SMD and connect through the F.Cu pour. Pre-pour restore: commit `6fd482f` / `hardware/snapshots/pre-pour-A1-398.kicad_pcb`. Poured snap: `hardware/snapshots/poured-A1-399.kicad_pcb`. Reload pcbnew from disk before any save.
 
-**First commercial use:** [film-scanner-120](https://github.com/coconnor55/film-scanner-120) (or local `Documents/GitHub/film-scanner-120`). That product runs **two steppers + board from one 12 V wall wart**. Motor VM and logic share VIN via jumpers/buck — not a separate Xiao + breakout stack.
+**First commercial use:** [film-scanner-120](https://github.com/coconnor55/film-scanner-120) (or local `GitHub/film-scanner-120`). That product runs **two steppers + board from one 12 V wall wart**. Motor VM and logic share VIN via jumpers/buck — not a separate Xiao + breakout stack.
 
 Battery + MCP73871 + JST stay on the PCB even when unused: BOM delta is negligible; leave those parts **DNP** on scanner SKUs if desired. Same board serves portable / LiPo builds later.
 
