@@ -52,6 +52,11 @@ KiCad rejects `Invalid symbol unit name prefix` when a lib_symbols entry is rena
 
 On a KiCad sheet, symbol instance pin tips are at `(ix + lx, iy − ly)` for library pin local `(lx, ly)`. Labels at `iy + ly` sit on the wrong pin (U4 GND/SW/FB swap). Always place pin labels through `pin_xy` / `label_pin`. Power-symbol and `PWR_FLAG` pins sit at the instance origin — do not offset them. Do not put `PWR_FLAG` on a net that already has a regulator Power-output pin.
 
+## 2026-11-29 — schematic labels outboard; hide IC pin names
+
+**Trigger:** Global labels or pin names sit inside symbol outlines (left-side connector labels at angle 0; vertical passives at 90/270 toward the body; IC pin names filling the box).
+**Action:** Point each `global_label` angle so text extends opposite the pin bodyward direction (left pins → 180, right → 0, top → 270, bottom → 90). Use `(justify right)` for 180/270 and `(justify left)` for 0/90 — angle alone does not flip text. Hide `(pin_names … hide yes)` on multi-pin ICs and passives that show names inside the body; keep pin numbers. For crowded R/C nets, stub a short wire outboard and place the label at the stub end.
+
 ## 2026-11-23 — mounting holes are M1–M4; jumpers on sch
 
 Corner screw holes use refs **M1–M4** (not H1–H4). `JP_V+`, `JP_VM1`, and `JP_VM2` belong on the schematic with the nets in `docs/NETLIST.md`, not PCB-only.
@@ -307,4 +312,14 @@ TMC2209 current needs a real VREF (divider from `5VOUT`, or a trimpot) even when
 
 **Trigger:** Package files named `adeptbt-NNN-…` with no board letter, or calling the A-dio line **B**.
 **Action:** Historical A packages live under `hardware/gerbers/A/` and `docs/A/` as `adeptbt-a-<NNN>-…`. Active A1 packages under `…/A1/` as `adeptbt-a1-<NNN>-…`. A1 PCB revs continue after A’s 3.96 (3.97…). Silk is `AdeptBT A1.<NNN>`. Do not use letter **B** for AdeptBT until that future board is started.
+
+## 2026-12-20 — Pre-pour snapshot must stay unfilled
+
+**Trigger:** `hardware/snapshots/pre-pour-A1-397.kicad_pcb` was byte-identical to the poured A1.398 board, so a restore from that name would keep GND fill.
+**Action:** After pour, keep the pre-pour snapshot as the unfilled board (`filled_polygon` 0). Never copy the poured `.kicad_pcb` onto a `pre-pour-*` name. Confirm fill count before calling a file pre-pour.
+
+## 2026-12-20 — pour_gnd: add replacement zones before BOARD.Remove
+
+**Trigger:** `tools/pour_gnd.py` failed on KiCad 10.0.8 with `ZONE.Outline()` returning an unwrapped SWIG pointer after `clear_gnd_zones` removed the last zone.
+**Action:** Create the new GND zones and `ant_keepout` first, then `Remove` the old ones. Save and reload before `ZONE_FILLER`. Do not call `Outline()` / `GetLayerSet()` after the board has zero zones.
 

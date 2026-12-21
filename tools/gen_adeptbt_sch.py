@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""gen_adeptbt_sch.py — Generate AdeptBT schematic rev 0.17 (traditional wired).
+"""gen_adeptbt_sch.py — Generate AdeptBT schematic (traditional wired).
+
+Label angles must keep text outboard of symbol bodies (left=180, right=0, top=270, bottom=90).
+Live schematic may be ahead of this generator; prefer editing hardware/adeptbt.kicad_sch when cleaning labels.
 
 Reads lib_symbols from the pre-redraw snapshot and connectivity from the
 exported JSON.  Places components in functional blocks with wires for local
@@ -122,6 +125,8 @@ def sym(lib_id, ref, value, fp, x, y, pins, angle=0):
 
 
 def gl(name, x, y, angle=0, shape="input"):
+    # 0/90 → left; 180/270 → right (KiCad needs this or 180° text stays inboard)
+    justify = "right" if int(angle) % 360 in (180, 270) else "left"
     return (
         f'\t(global_label "{name}"\n'
         f"\t\t(shape {shape})\n"
@@ -131,7 +136,7 @@ def gl(name, x, y, angle=0, shape="input"):
         f"\t\t\t(font\n"
         f"\t\t\t\t(size 1.27 1.27)\n"
         f"\t\t\t)\n"
-        f"\t\t\t(justify left)\n"
+        f"\t\t\t(justify {justify})\n"
         f"\t\t)\n"
         f'\t\t(uuid "{uid()}")\n'
         f'\t\t(property "Intersheetrefs" "${{INTERSHEET_REFS}}"\n'
@@ -218,10 +223,14 @@ def cpn(count, pin_1):
 
 
 def conn_labels(x, y, count, nets, P_list, L_list):
-    """Emit labels for a standard generic connector's left-side pins."""
+    """Emit labels for a standard generic connector's left-side pins.
+
+    Angle 180 keeps label text outboard (left of the body). Angle 0 draws
+    text into the outline.
+    """
     for i, net in enumerate(nets, 1):
         px, py = psp(x, y, 0, *cpn(count, i))
-        L_list.append(gl(net, px, py, 0, "input"))
+        L_list.append(gl(net, px, py, 180, "input"))
 
 
 # ── main ────────────────────────────────────────────────────────
@@ -248,6 +257,7 @@ def main() -> None:
         """Vertical cap: pin1 (top)=net_a, pin2 (bottom)=net_b."""
         lib = "Device:C_Polarized" if polar else "Device:C"
         P.append(sym(lib, ref, value, fp, x, y, ["1", "2"]))
+        # Top pin angle 90 / bottom 270 with gl() justify — text outboard of body.
         L.append(gl(net_a, x, y - 3.81, 90, "passive"))
         L.append(gl(net_b, x, y + 3.81, 270, "passive"))
 
@@ -492,7 +502,7 @@ def main() -> None:
         ly = 38.1 - (n - 1) * 2.54
         px, py = psp(mcu_x, mcu_y, 0, -31.75, ly)
         if n in left_nets:
-            L.append(gl(left_nets[n], px, py, 0, "input"))
+            L.append(gl(left_nets[n], px, py, 180, "input"))
         else:
             L.append(nc(px, py))
 
@@ -509,7 +519,7 @@ def main() -> None:
         ly = -38.1 + (n - 32) * 2.54
         px, py = psp(mcu_x, mcu_y, 0, 31.75, ly)
         if n in right_nets:
-            L.append(gl(right_nets[n], px, py, 180, "output"))
+            L.append(gl(right_nets[n], px, py, 0, "output"))
         else:
             L.append(nc(px, py))
 
@@ -534,7 +544,7 @@ def main() -> None:
         ["USB_5V", "USB_D+", "USB_D-", "CC1", "CC2", "GND"],
         [5.08, 2.54, 0, -2.54, -5.08, -7.62],
     ):
-        L.append(gl(net, *psp(jusb_x, jusb_y, 0, -5.08, ly), 0, "input"))
+        L.append(gl(net, *psp(jusb_x, jusb_y, 0, -5.08, ly), 180, "input"))
     L.append(nc(*psp(jusb_x, jusb_y, 0, 5.08, 2.54)))   # SBU1
     L.append(nc(*psp(jusb_x, jusb_y, 0, 5.08, 0)))       # SBU2
 
@@ -652,7 +662,7 @@ def main() -> None:
         }
         for n, net in left.items():
             ly = 17.78 - (n - 1) * 2.54
-            L.append(gl(net, *psp(x, y, 0, -15.24, ly), 0, "input"))
+            L.append(gl(net, *psp(x, y, 0, -15.24, ly), 180, "input"))
         for n in (11, 12):
             ly = 17.78 - (n - 1) * 2.54
             L.append(nc(*psp(x, y, 0, -15.24, ly)))
@@ -673,11 +683,11 @@ def main() -> None:
             28: f"VM{suffix}", 29: "GND",
         }
         for n, net in right.items():
-            L.append(gl(net, *psp(x, y, 0, 15.24, rly[n]), 180, "output"))
+            L.append(gl(net, *psp(x, y, 0, 15.24, rly[n]), 0, "output"))
         L.append(nc(*psp(x, y, 0, 15.24, rly[25])))   # NC pin 25
 
-        # --- caps near TMC ---
-        cx_l = x - 28
+        # --- caps near TMC (keep clear of body/pin labels) ---
+        cx_l = x - 53  # was -28; ~25 mm further left of U2/U3
         c0 = 10 if suffix == "1" else 20
 
         vcap(f"C{c0}", "22n/50V", fp0603, f"CPO{suffix}", f"CPI{suffix}",
@@ -689,23 +699,23 @@ def main() -> None:
         vcap(f"C{c0+3}", "100n", fp0402, "+3V3", "GND",
              cx_l + 10, y + 5)
         vcap(f"C{c0+4}", "100n", fp0402, f"VM{suffix}", "GND",
-             x + 25, y - 5)
+             x + 50, y - 5)
         vcap(f"C{c0+5}", "100u/25V", fp_elec, f"VM{suffix}", "GND",
-             x + 35, y - 5, polar=True)
+             x + 60, y - 5, polar=True)
 
         # Sense Rs
         vres(f"RSA{suffix}", "0.10", fp_r12, f"BRA_{suffix}", "GND",
-             x + 25, y + 10)
+             x + 50, y + 10)
         vres(f"RSB{suffix}", "0.10", fp_r12, f"BRB_{suffix}", "GND",
-             x + 35, y + 10)
+             x + 60, y + 10)
         # Fixed VREF divider from local 5VOUT (~0.29 V → ~2.0 A FS @ 0.10 Ω); UART scales to 1–1.5 A typical.
         vres(f"RVRF{suffix}", "16.5k", fp_r06, f"5VOUT{suffix}", f"VREF_{suffix}",
-             x + 45, y)
+             x + 70, y)
         vres(f"RVREF{suffix}", "1k", fp_r06, f"VREF_{suffix}", "GND",
-             x + 45, y + 10)
+             x + 70, y + 10)
 
         # Stepper connector
-        jx = x + 55
+        jx = x + 80
         P.append(
             sym("Connector_Generic:Conn_01x06", f"J_STEP{suffix}",
                 "TE_2383941-6",
